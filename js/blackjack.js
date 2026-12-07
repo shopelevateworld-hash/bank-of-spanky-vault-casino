@@ -1,0 +1,154 @@
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const SUITS = ["♠", "♥", "♦", "♣"];
+  const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+  const STARTING_CREDITS = 1000;
+  let balance = loadBalance();
+  let deck = [];
+  let player = [];
+  let dealer = [];
+  let wager = 0;
+  let active = false;
+  let soundOn = false;
+  let audioContext = null;
+
+  const balanceEl = $("balance");
+  const betInput = $("betAmount");
+  const messageEl = $("tableMessage");
+  const statusEl = $("roundStatus");
+
+  function loadBalance() {
+    try {
+      const saved = Number(localStorage.getItem("bos-vault-credits"));
+      return Number.isFinite(saved) && saved >= 0 ? saved : STARTING_CREDITS;
+    } catch (_) { return STARTING_CREDITS; }
+  }
+  function saveBalance() {
+    try { localStorage.setItem("bos-vault-credits", String(balance)); } catch (_) {}
+  }
+  function fmt(n) { return Math.floor(n).toLocaleString("en-US"); }
+  function updateBalance() { balanceEl.textContent = fmt(balance); saveBalance(); }
+  function makeDeck() {
+    const cards = [];
+    for (const suit of SUITS) for (const rank of RANKS) cards.push({suit, rank});
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    return cards;
+  }
+  function draw() { if (!deck.length) deck = makeDeck(); return deck.pop(); }
+  function cardValue(card) {
+    if (["J", "Q", "K"].includes(card.rank)) return 10;
+    if (card.rank === "A") return 11;
+    return Number(card.rank);
+  }
+  function score(hand) {
+    let total = hand.reduce((sum, card) => sum + cardValue(card), 0);
+    let aces = hand.filter(card => card.rank === "A").length;
+    while (total > 21 && aces > 0) { total -= 10; aces--; }
+    return total;
+  }
+  function isBlackjack(hand) { return hand.length === 2 && score(hand) === 21; }
+  function renderCard(card, hidden = false) {
+    if (hidden) return '<div class="card back" aria-label="Hidden card">B</div>';
+    const red = card.suit === "♥" || card.suit === "♦" ? " red" : "";
+    return '<div class="card' + red + '"><span class="rank">' + card.rank + '</span><span class="suit">' + card.suit + '</span><span class="corner-bottom">' + card.rank + card.suit + '</span></div>';
+  }
+  function render() {
+    $("playerHand").innerHTML = player.length ? player.map(c => renderCard(c)).join("") : '<div class="empty-card">YOUR SEAT<br>IS WAITING</div>';
+    $("dealerHand").innerHTML = dealer.length ? dealer.map((c, i) => renderCard(c, active && i === 1)).join("") : '<div class="empty-card">THE HOUSE<br>AWAITS</div>';
+    $("playerScore").textContent = player.length ? "YOUR TOTAL · " + score(player) : "";
+    $("dealerScore").textContent = dealer.length ? (active ? "HOUSE SHOWING · " + score([dealer[0]]) : "HOUSE TOTAL · " + score(dealer)) : "";
+    $("hitBtn").disabled = !active;
+    $("standBtn").disabled = !active;
+    $("doubleBtn").disabled = !active || player.length !== 2 || balance < wager;
+    $("dealBtn").disabled = active || balance < 10;
+    betInput.disabled = active;
+    document.querySelectorAll(".quick-bets button,.bet-adjust").forEach(el => el.disabled = active);
+  }
+  function say(text, status) { messageEl.textContent = text; statusEl.textContent = status || (active ? "HAND IN PLAY" : "PLACE YOUR BET"); }
+  function toast(text) {
+    const el = $("toast"); el.textContent = text; el.classList.add("show");
+    clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+  function playTone(freq = 540, duration = .07, type = "sine") {
+    if (!soundOn) return;
+    try {
+      audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioContext.createOscillator(), gain = audioContext.createGain();
+      osc.type = type; osc.frequency.value = freq; gain.gain.setValueAtTime(.045, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + duration);
+      osc.connect(gain); gain.connect(audioContext.destination); osc.start(); osc.stop(audioContext.currentTime + duration);
+    } catch (_) {}
+  }
+  function setBet(value) {
+    const max = Math.max(10, Math.min(1000, balance));
+    const amount = Math.max(10, Math.min(max, Math.round(Number(value) / 10) * 10 || 10));
+    betInput.value = amount;
+    document.querySelectorAll(".quick-bets button").forEach(b => b.classList.toggle("selected", Number(b.dataset.bet) === amount));
+  }
+  function startRound() {
+    const amount = Math.floor(Number(betInput.value));
+    if (!Number.isFinite(amount) || amount < 10 || amount % 10 !== 0) return toast("MINIMUM BET IS 10 CREDITS");
+    if (amount > balance) return toast("NOT ENOUGH VAULT CREDITS");
+    wager = amount; balance -= wager; updateBalance();
+    deck = makeDeck(); player = [draw(), draw()]; dealer = [draw(), draw()]; active = true;
+    say("THE CARDS ARE ON THE TABLE.", "ROUND IN PLAY"); playTone(480);
+    if (isBlackjack(player) || isBlackjack(dealer)) finishNaturals();
+    render();
+  }
+  function finishNaturals() {
+    active = false;
+    if (isBlackjack(player) && isBlackjack(dealer)) { balance += wager; say("A PUSH. THE HOUSE RESPECTS THE DRAW.", "PUSH"); toast("WAGER RETURNED"); }
+    else if (isBlackjack(player)) { balance += wager * 2.5; say("BLACKJACK! THE VAULT PAYS 3:2.", "BLACKJACK"); toast("BLACKJACK · + " + fmt(wager * 1.5)); playTone(880,.2); }
+    else { say("THE HOUSE OPENS WITH BLACKJACK.", "HOUSE BLACKJACK"); toast("THE HOUSE TAKES THIS ROUND"); }
+    updateBalance();
+  }
+  function hit() {
+    if (!active) return;
+    player.push(draw()); playTone(620);
+    if (score(player) > 21) {
+      active = false; say("BUST. THE HOUSE CLAIMS THE WAGER.", "BUST"); toast("OVER 21 · WAGER LOST"); playTone(150,.22,"triangle");
+    } else if (score(player) === 21) stand();
+    render();
+  }
+  function stand() {
+    if (!active) return;
+    while (score(dealer) < 17) dealer.push(draw());
+    active = false;
+    const p = score(player), d = score(dealer);
+    if (d > 21 || p > d) {
+      const blackjack = isBlackjack(player);
+      const payout = blackjack ? wager * 2.5 : wager * 2;
+      balance += payout; say(blackjack ? "BLACKJACK! THE VAULT PAYS 3:2." : "YOU BEAT THE HOUSE. COLLECT YOUR CREDITS.", "YOU WIN");
+      toast("YOU WIN · + " + fmt(payout - wager)); playTone(780,.18);
+    } else if (p === d) {
+      balance += wager; say("A PUSH. YOUR WAGER RETURNS TO THE VAULT.", "PUSH"); toast("TIE · WAGER RETURNED");
+    } else {
+      say("THE HOUSE TAKES THE HAND. COME BACK STRONGER.", "HOUSE WINS"); toast("THE HOUSE WINS"); playTone(150,.22,"triangle");
+    }
+    updateBalance(); render();
+  }
+  function doubleDown() {
+    if (!active || player.length !== 2 || balance < wager) return;
+    balance -= wager; wager *= 2; updateBalance(); player.push(draw()); playTone(700);
+    if (score(player) > 21) { active = false; say("DOUBLE DOWN. BUST. THE HOUSE TAKES THE WAGER.", "BUST"); toast("DOUBLE DOWN · BUST"); render(); }
+    else { render(); stand(); }
+  }
+  $("dealBtn").addEventListener("click", startRound);
+  $("hitBtn").addEventListener("click", hit);
+  $("standBtn").addEventListener("click", stand);
+  $("doubleBtn").addEventListener("click", doubleDown);
+  $("betDown").addEventListener("click", () => setBet(Number(betInput.value) - 10));
+  $("betUp").addEventListener("click", () => setBet(Number(betInput.value) + 10));
+  betInput.addEventListener("change", () => setBet(betInput.value));
+  document.querySelectorAll(".quick-bets button").forEach(button => button.addEventListener("click", () => setBet(button.dataset.bet)));
+  $("soundToggle").addEventListener("click", () => {
+    soundOn = !soundOn; $("soundToggle").textContent = soundOn ? "SOUND ON" : "SOUND OFF";
+    $("soundToggle").setAttribute("aria-pressed", String(soundOn)); playTone(600);
+  });
+  updateBalance(); setBet(50); render();
+  say("THE VAULT IS OPEN. PLACE YOUR BET.", "PLACE YOUR BET");
+})();
