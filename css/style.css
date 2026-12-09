@@ -134,3 +134,39 @@ a.lobby-card:hover{transform:translateY(-5px);border-color:#e5c77f;box-shadow:0 
 .balance-pill{background:#0b2443;border-color:#d0a34e;color:#ffe2a0}
 @media(max-width:720px){.topbar{min-height:82px;padding:7px 12px}.brand{gap:9px}.brand-logo{width:66px;height:66px;max-height:66px}.brand-copy strong{font-size:11px;letter-spacing:.7px}.brand-copy small{font-size:6px;letter-spacing:1.2px}}
 @media(max-width:390px){.topbar{padding:6px 9px}.brand-logo{width:56px;height:56px}.brand-copy strong{font-size:9px}.brand-copy small{font-size:5px}}
+
+
+/* PLAYFUL MOBILE-CASINO VISUAL REFRESH */
+:root{--gold:#ffd76a;--gold-bright:#fff0a8;--gold-dim:#b77a31;--ink:#071329;--panel:#101d3c;--muted:#b9c8e9}
+body{background:radial-gradient(ellipse at 8% 8%,rgba(0,210,255,.19),transparent 30%),radial-gradient(ellipse at 92% 22%,rgba(255,45,145,.16),transparent 28%),radial-gradient(ellipse at 55% 75%,rgba(111,72,255,.14),transparent 34%),linear-gradient(145deg,#071329 0%,#10163a 48%,#080f25 100%)}
+.ambient-one{background:#00d9ff;opacity:.16}.ambient-two{background:#ff3d9a;opacity:.15}
+.topbar{min-height:190px;height:auto;padding:12px clamp(18px,3vw,48px);background:linear-gradient(110deg,#092b62 0%,#173d80 36%,#39236f 70%,#7b245f 100%);border-bottom:3px solid #ffd76a;box-shadow:0 8px 30px #0008,inset 0 1px #ffffff25}
+.brand{gap:18px}.brand-logo{width:164px;height:164px;max-width:30vw;max-height:164px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 7px 10px #0009) drop-shadow(0 0 14px #ffd76a66)}
+.brand-copy strong{font-family:'Audiowide','Orbitron',sans-serif;font-size:clamp(15px,1.8vw,23px);letter-spacing:1px;color:#fff4c5;text-shadow:0 3px 0 #7b3b20,0 0 18px #ffd76a66}
+.brand-copy small{color:#b9eaff;font-family:'Orbitron',sans-serif}
+.main-nav a{color:#fff0b5;background:#ffffff12;border:1px solid #ffffff32;border-radius:999px;padding:11px 14px}.main-nav a:hover{background:#ff3d9a;color:white}
+.balance-pill{background:linear-gradient(135deg,#123f76,#27215f);border:1px solid #ffd76a;border-radius:999px;box-shadow:0 4px 18px #0005,0 0 15px #00d9ff25}.sound-toggle{color:#b9eaff}
+.vault-hero{border:2px solid #ffd76a;border-radius:22px;box-shadow:0 20px 65px #0009,0 0 30px #ff3d9a20}
+.hero-shade{background:linear-gradient(90deg,#071329e8 0%,#101b45a8 48%,#10132940 100%),linear-gradient(0deg,#071329 0%,transparent 42%,#07132930 100%)}
+.hero-content h1,.hero-title{font-family:'Audiowide','Orbitron',sans-serif}
+.hero-content h1 em{background:linear-gradient(90deg,#ffe58a,#ff9d4d,#ff58ae);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.enter-button,.action-btn.primary{border-radius:999px;color:#201331;background:linear-gradient(100deg,#ffe36f,#ffad45 48%,#ff5b9d);border:1px solid #fff0a8;box-shadow:0 7px 22px #ff8b4d35}
+.section-heading h2,.compact-heading h2{font-family:'Audiowide','Orbitron',sans-serif;color:#f8f4ff;text-shadow:0 0 20px #7565ff55}
+.section-heading h2 em,.compact-heading h2 em{color:#ffcf68}
+.lobby-card{border:1px solid #6ddcff70;border-radius:18px;overflow:hidden;background:linear-gradient(155deg,#142b58,#18183f 60%,#301a4e);box-shadow:0 12px 28px #0006,0 0 18px #32d8ff12;transition:transform .22s,border-color .22s,box-shadow .22s}
+.lobby-card:hover{transform:translateY(-6px);border-color:#ffd76a;box-shadow:0 18px 34px #0008,0 0 22px #ff4f9b35}
+.art-blackjack{background:linear-gradient(135deg,#087b70,#0b385d)!important}.art-slots{background:linear-gradient(135deg,#7432a0,#d13f82)!important}.art-roulette{background:linear-gradient(135deg,#a32c48,#54276f)!important}.art-poker{background:linear-gradient(135deg,#174e9b,#087b87)!important}
+.lobby-card h3{font-family:'Audiowide','Orbitron',sans-serif;color:#ffe18a}.lobby-card p{color:#c3d5f5}.game-link{color:#70e5ff}.game-status{color:#70f0b1}.game-status.soon{color:#ffb7dd}
+.art-chip{background:linear-gradient(135deg,#ffcf59,#ff5b9d);color:#25143d;border-color:#fff0a8}.slot-reels b{background:linear-gradient(#fff4c9,#ffb84d);border-radius:8px}
+.game-panel{border:2px solid #ffd76a;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#14264c,#10142e 55%,#241642);box-shadow:0 22px 60px #0009,0 0 25px #00cfff18}
+.table-topline,.panel-footer{background:#0b1530}
+.felt{border-color:#e6bd62;border-radius:30px;background-image:linear-gradient(135deg,rgba(0,126,111,.62),rgba(4,49,89,.62)),url("../assets/images/casino/Blackjack-table.png")}
+.bet-input-wrap{border-radius:10px;overflow:hidden;background:#0a1631;border-color:#62dfff80}.bet-adjust{background:linear-gradient(135deg,#173f78,#51266c);color:#ffe18a}
+.quick-bets button{border-radius:999px;background:linear-gradient(135deg,#172c58,#25205a);color:#c6eaff;border-color:#5acdf080}
+.quick-bets button.selected,.quick-bets button:hover{background:linear-gradient(100deg,#ffe36f,#ffad45 55%,#ff5b9d);color:#25143d;border-color:#fff0a8}
+.action-btn{border-radius:12px;background:linear-gradient(145deg,#173d71,#34205d);border-color:#69dfff80}.action-btn:nth-child(2){background:linear-gradient(145deg,#075f69,#123b67)}.action-btn:nth-child(3){background:linear-gradient(145deg,#71305e,#34205d)}.action-btn:nth-child(4){background:linear-gradient(145deg,#8a4a20,#49305d)}.action-btn span{font-family:'Audiowide','Orbitron',sans-serif}
+.info-card{border:1px solid #67dfff66;border-radius:14px;background:linear-gradient(135deg,#142b58,#251947)}.info-card:nth-child(2){background:linear-gradient(135deg,#174c55,#172b51)}.info-card:nth-child(3){background:linear-gradient(135deg,#522451,#20204d)}.info-card h3{font-family:'Audiowide','Orbitron',sans-serif;color:#ffe18a}.info-card p{color:#d0d9f2}
+.rules-strip{border-radius:0 0 14px 14px;background:#111d3b;color:#b8d9f5}.footer{border-color:#ffd76a55;color:#9cb8df}
+@media(max-width:800px){.topbar{min-height:156px;padding:10px 14px;gap:10px}.brand-logo{width:132px;height:132px;max-height:132px;max-width:28vw}}
+@media(max-width:560px){.topbar{min-height:142px;padding:8px 10px;align-items:center}.brand{gap:9px}.brand-logo{width:112px;height:112px;max-height:112px;max-width:30vw}.brand-copy strong{font-size:clamp(10px,3vw,14px);letter-spacing:.3px}.brand-copy small{font-size:5px;letter-spacing:.8px}.topbar-right{gap:5px;flex-wrap:wrap;justify-content:flex-end}.balance-pill{padding:7px 9px;font-size:11px}.sound-toggle{font-size:6px}.vault-hero{border-radius:15px}.lobby-card{border-radius:14px}.game-panel{border-radius:14px}}
+@media(max-width:390px){.topbar{min-height:126px;padding:7px}.brand-logo{width:96px;height:96px;max-height:96px}.brand-copy strong{font-size:9px}.brand-copy small{font-size:4px}}
