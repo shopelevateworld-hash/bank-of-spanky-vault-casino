@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080807">
-  <meta name="description" content="THE VAULT — Bank of Spanky members' blackjack table. Play with virtual credits.">
+  <meta name="description" content="Enter THE VAULT — the Bank of Spanky private gaming floor. Play blackjack with virtual credits.">
   <title>THE VAULT | BANK OF SPANKY</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,65 +14,105 @@
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Bank of Spanky home">
+    <a class="brand" href="#home" aria-label="Bank of Spanky home">
       <span class="brand-mark">B<span>✦</span>S</span>
-      <span class="brand-copy"><strong>BANK OF SPANKY</strong><small>PRIVATE GAMING FLOOR</small></span>
+      <span class="brand-copy"><strong>BANK OF SPANKY</strong><small>THE PRIVATE GAMING FLOOR</small></span>
     </a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="#games">THE GAMES</a><a href="#blackjack">BLACKJACK</a></nav>
     <div class="topbar-right">
       <div class="balance-pill"><span class="coin">◆</span><span id="balance">1,000</span><small>VAULT CREDITS</small></div>
       <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">SOUND OFF</button>
     </div>
   </header>
 
-  <main class="page-shell">
-    <section class="intro">
-      <div class="eyebrow"><span></span> EST. IN THE VAULT <span></span></div>
-      <h1>THE <em>VAULT</em></h1>
-      <p class="intro-line">THE HOUSE ALWAYS HAS A PLAN. WHAT'S YOURS?</p>
-      <div class="intro-rule"><i></i><b>♛</b><i></i></div>
+  <main id="home" class="page-shell">
+    <section class="vault-hero" aria-label="Bank of Spanky Vault Casino">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/backgrounds/vault-poster.jpg">
+        <source src="assets/videos/BoS%20vault%20Casino.mp4" type="video/mp4">
+      </video>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> THE DOORS ARE OPEN <span></span></div>
+        <p class="hero-kicker">WELCOME TO</p>
+        <h1>BANK OF <em>SPANKY</em></h1>
+        <div class="hero-title">VAULT CASINO</div>
+        <p class="hero-copy">A PRIVATE FLOOR. A GOLD STANDARD. YOUR MOVE.</p>
+        <a class="enter-button" href="#games">ENTER THE VAULT <span>↘</span></a>
+        <div class="hero-footnote">VIRTUAL CREDITS ONLY · NO CASH VALUE</div>
+      </div>
+      <div class="hero-corner">BOS <span>✦</span> EST. IN THE VAULT</div>
     </section>
 
-    <section class="game-panel" aria-label="Blackjack table">
-      <div class="table-topline">
-        <span class="table-label"><span class="live-dot"></span> PRIVATE TABLE 01</span>
-        <span class="round-label" id="roundStatus">PLACE YOUR BET</span>
-        <span class="table-label">BLACKJACK <b>•</b> PAYS 3:2</span>
+    <section id="games" class="lobby-section">
+      <div class="section-heading">
+        <div class="eyebrow"><span></span> CHOOSE YOUR TABLE <span></span></div>
+        <h2>THE <em>GAMING FLOOR</em></h2>
+        <p>Pick your game. Trust your instincts. Keep your eyes on the vault.</p>
       </div>
-
-      <div class="felt">
-        <div class="felt-pattern"></div>
-        <div class="dealer-zone">
-          <div class="seat-label"><span class="seat-icon">♛</span><span>THE HOUSE</span></div>
-          <div class="hand" id="dealerHand" aria-label="Dealer cards"><div class="empty-card">THE HOUSE<br>AWAITS</div></div>
-          <div class="hand-score" id="dealerScore"></div>
+      <div class="game-grid">
+        <a class="lobby-card blackjack-card" href="#blackjack">
+          <div class="game-art art-blackjack"><span class="playing-card ace">A<span>♠</span></span><span class="playing-card king">K<span>♥</span></span><span class="art-chip">21</span></div>
+          <div class="lobby-card-copy"><div class="game-status"><span class="live-dot"></span> OPEN NOW</div><h3>BLACKJACK</h3><p>Beat the house. Play your hand.</p><span class="game-link">TAKE YOUR SEAT ↗</span></div>
+        </a>
+        <div class="lobby-card locked-card">
+          <div class="game-art art-slots"><div class="slot-reels"><b>7</b><b>★</b><b>7</b></div><span class="art-chip">✦</span></div>
+          <div class="lobby-card-copy"><div class="game-status soon">COMING SOON</div><h3>VAULT SLOTS</h3><p>Spin for the golden combination.</p><span class="game-link">THE REELS ARE LOADING</span></div>
         </div>
-
-        <div class="table-emblem"><span>B</span><small>BANK OF SPANKY</small><i>THE VAULT</i></div>
-
-        <div class="player-zone">
-          <div class="hand-score" id="playerScore"></div>
-          <div class="hand" id="playerHand" aria-label="Your cards"><div class="empty-card">YOUR SEAT<br>IS WAITING</div></div>
-          <div class="seat-label player-seat"><span>THE PLAYER</span><span class="seat-icon">♠</span></div>
+        <div class="lobby-card locked-card">
+          <div class="game-art art-roulette"><div class="roulette-wheel">✦<span>◆</span></div><span class="art-chip">00</span></div>
+          <div class="lobby-card-copy"><div class="game-status soon">COMING SOON</div><h3>ROULETTE</h3><p>One wheel. One winning number.</p><span class="game-link">THE WHEEL IS LOADING</span></div>
         </div>
-        <div class="table-message" id="tableMessage">THE VAULT IS OPEN. PLACE YOUR BET.</div>
-      </div>
-
-      <div class="controls">
-        <div class="bet-area">
-          <label for="betAmount">YOUR WAGER <small>VIRTUAL CREDITS</small></label>
-          <div class="bet-input-wrap"><button class="bet-adjust" id="betDown" type="button" aria-label="Decrease bet">−</button><input id="betAmount" type="number" min="10" max="1000" step="10" value="50" inputmode="numeric"><button class="bet-adjust" id="betUp" type="button" aria-label="Increase bet">+</button></div>
-          <div class="quick-bets"><button data-bet="25">25</button><button data-bet="50" class="selected">50</button><button data-bet="100">100</button><button data-bet="250">250</button><button data-bet="500">500</button></div>
-        </div>
-        <div class="action-area">
-          <button class="action-btn primary" id="dealBtn" type="button"><span>DEAL</span><small>PLACE YOUR BET</small></button>
-          <button class="action-btn" id="hitBtn" type="button" disabled><span>HIT</span><small>TAKE A CARD</small></button>
-          <button class="action-btn" id="standBtn" type="button" disabled><span>STAND</span><small>HOLD YOUR HAND</small></button>
-          <button class="action-btn" id="doubleBtn" type="button" disabled><span>DOUBLE</span><small>DOUBLE DOWN</small></button>
+        <div class="lobby-card locked-card">
+          <div class="game-art art-poker"><span class="poker-cards">A♠<i>K♦</i></span><span class="art-chip">♣</span></div>
+          <div class="lobby-card-copy"><div class="game-status soon">COMING SOON</div><h3>POKER ROOM</h3><p>Read the table. Own the moment.</p><span class="game-link">THE TABLE IS BEING SET</span></div>
         </div>
       </div>
-      <div class="panel-footer"><span>♜ PLAY SMART. PLAY SPANKY.</span><span>VIRTUAL CREDITS ONLY · NO CASH VALUE</span></div>
     </section>
 
+    <section id="blackjack" class="game-section">
+      <div class="section-heading compact-heading">
+        <div class="eyebrow"><span></span> PRIVATE TABLE 01 <span></span></div>
+        <h2>BLACKJACK <em>21</em></h2>
+        <p>THE HOUSE ALWAYS HAS A PLAN. WHAT'S YOURS?</p>
+      </div>
+      <section class="game-panel" aria-label="Blackjack table">
+        <div class="table-topline">
+          <span class="table-label"><span class="live-dot"></span> PRIVATE TABLE 01</span>
+          <span class="round-label" id="roundStatus">PLACE YOUR BET</span>
+          <span class="table-label">BLACKJACK <b>•</b> PAYS 3:2</span>
+        </div>
+        <div class="felt">
+          <div class="felt-pattern"></div>
+          <div class="dealer-zone">
+            <div class="seat-label"><span class="seat-icon">♛</span><span>THE HOUSE</span></div>
+            <div class="hand" id="dealerHand" aria-label="Dealer cards"><div class="empty-card">THE HOUSE<br>AWAITS</div></div>
+            <div class="hand-score" id="dealerScore"></div>
+          </div>
+          <div class="table-emblem"><span>B</span><small>BANK OF SPANKY</small><i>THE VAULT</i></div>
+          <div class="player-zone">
+            <div class="hand-score" id="playerScore"></div>
+            <div class="hand" id="playerHand" aria-label="Your cards"><div class="empty-card">YOUR SEAT<br>IS WAITING</div></div>
+            <div class="seat-label player-seat"><span>THE PLAYER</span><span class="seat-icon">♠</span></div>
+          </div>
+          <div class="table-message" id="tableMessage">THE VAULT IS OPEN. PLACE YOUR BET.</div>
+        </div>
+        <div class="controls">
+          <div class="bet-area">
+            <label for="betAmount">YOUR WAGER <small>VIRTUAL CREDITS</small></label>
+            <div class="bet-input-wrap"><button class="bet-adjust" id="betDown" type="button" aria-label="Decrease bet">−</button><input id="betAmount" type="number" min="10" max="1000" step="10" value="50" inputmode="numeric"><button class="bet-adjust" id="betUp" type="button" aria-label="Increase bet">+</button></div>
+            <div class="quick-bets"><button data-bet="25">25</button><button data-bet="50" class="selected">50</button><button data-bet="100">100</button><button data-bet="250">250</button><button data-bet="500">500</button></div>
+          </div>
+          <div class="action-area">
+            <button class="action-btn primary" id="dealBtn" type="button"><span>DEAL</span><small>PLACE YOUR BET</small></button>
+            <button class="action-btn" id="hitBtn" type="button" disabled><span>HIT</span><small>TAKE A CARD</small></button>
+            <button class="action-btn" id="standBtn" type="button" disabled><span>STAND</span><small>HOLD YOUR HAND</small></button>
+            <button class="action-btn" id="doubleBtn" type="button" disabled><span>DOUBLE</span><small>DOUBLE DOWN</small></button>
+          </div>
+        </div>
+        <div class="panel-footer"><span>♜ PLAY SMART. PLAY SPANKY.</span><span>VIRTUAL CREDITS ONLY · NO CASH VALUE</span></div>
+      </section>
+      <div class="rules-strip"><span>♠ BLACKJACK PAYS 3:2</span><span>♛ DEALER STANDS ON 17</span><span>◆ PUSH RETURNS YOUR WAGER</span></div>
+    </section>
     <section class="below-grid">
       <div class="info-card"><span class="info-icon">♠</span><div><h3>KNOW THE GAME</h3><p>Get as close to 21 as you can without going over. Beat the house to claim the pot.</p></div></div>
       <div class="info-card"><span class="info-icon">✦</span><div><h3>VAULT RULES</h3><p>Blackjack pays 3:2. A tie returns your wager. Dealer stands on 17. Double down is available on your first two cards.</p></div></div>
@@ -80,7 +120,6 @@
     </section>
     <footer class="footer"><span>© BANK OF SPANKY</span><span>WELCOME TO THE VAULT</span><span>PLAY RESPONSIBLY</span></footer>
   </main>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/blackjack.js"></script>
 </body>
