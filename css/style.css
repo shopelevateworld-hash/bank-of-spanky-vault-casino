@@ -316,3 +316,20 @@ a.lobby-card:hover{border-color:#d9bd7d;box-shadow:0 18px 38px #000a,0 0 22px #c
     background-position:center;
   }
 }
+
+
+/* FINAL TABLE ART PRESENTATION — KEEP THE NEW 3D TABLE ART CLEAR */
+.blackjack-page .felt{
+  background-image:
+    linear-gradient(rgba(3,18,12,.06),rgba(3,18,12,.12)),
+    url("../assets/images/casino/Blackjack-table%2002.png");
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+  isolation:isolate;
+}
+.blackjack-page .felt-pattern{display:none}
+.blackjack-page .table-emblem{opacity:.10}
+@media(max-width:560px){
+  .blackjack-page .felt{background-position:center center;background-size:cover}
+}
