@@ -121,3 +121,16 @@ a.lobby-card:hover{transform:translateY(-5px);border-color:#e5c77f;box-shadow:0 
 /* OFFICIAL BANK OF SPANKY CASINO HEADER LOGO */
 .brand-logo{display:block;width:52px;height:52px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 0 8px rgba(222,178,83,.28))}
 @media(max-width:560px){.brand-logo{width:43px;height:43px}}
+
+
+/* NAVY CASINO BRAND BANNER — LOGO SIZED FOR ITS CARTOON EMBLEM */
+.topbar{min-height:104px;height:auto;padding:10px clamp(18px,4vw,64px);background:linear-gradient(180deg,#102b50 0%,#081d39 58%,#06152b 100%);border-bottom:2px solid #c99b42;box-shadow:0 5px 24px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08)}
+.brand{gap:15px;min-width:0}
+.brand-logo{width:82px;height:82px;max-width:22vw;max-height:82px;object-fit:contain;object-position:center;display:block;flex:0 0 auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.58)) drop-shadow(0 0 8px rgba(246,194,83,.26))}
+.brand-copy{gap:5px}
+.brand-copy strong{font-family:'Audiowide','Orbitron',sans-serif;font-size:clamp(13px,1.45vw,19px);line-height:1.15;letter-spacing:1.2px;color:#fff0c7;text-shadow:0 2px 0 #704816,0 0 13px rgba(245,194,83,.28)}
+.brand-copy small{font-family:'Orbitron',sans-serif;font-size:8px;font-weight:600;letter-spacing:2px;color:#8fb9e8}
+.main-nav a,.sound-toggle{font-family:'Orbitron',sans-serif;font-weight:600}
+.balance-pill{background:#0b2443;border-color:#d0a34e;color:#ffe2a0}
+@media(max-width:720px){.topbar{min-height:82px;padding:7px 12px}.brand{gap:9px}.brand-logo{width:66px;height:66px;max-height:66px}.brand-copy strong{font-size:11px;letter-spacing:.7px}.brand-copy small{font-size:6px;letter-spacing:1.2px}}
+@media(max-width:390px){.topbar{padding:6px 9px}.brand-logo{width:56px;height:56px}.brand-copy strong{font-size:9px}.brand-copy small{font-size:5px}}
