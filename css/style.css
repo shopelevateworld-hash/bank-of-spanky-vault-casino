@@ -1,146 +1,47 @@
 [object Object]
 
-/* EMERALD VAULT — COHESIVE LUXURY CASINO IDENTITY */
-:root{
- --gold:#c9a45f;--gold-bright:#f0d89a;--gold-dim:#80643a;
- --ink:#06130e;--panel:#0b1e16;--muted:#b9b09c;
- --felt:#10432f;--felt-dark:#08291d;
- --emerald:#123d2c;--emerald-deep:#071b14;--ivory:#eee7d8;
+/* MATCH THE MAIN BANK OF SPANKY WEBSITE TYPOGRAPHY */
+:root{--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.hero-kicker,.hero-title,.section-heading h2,.compact-heading h2,
+.lobby-card h3,.info-card h3,.action-btn span,.table-message,.seat-label,
+.brand-copy strong,.hero-corner,.enter-button{
+ font-family:var(--serif)!important;
 }
-html{background:#06130e}
-body{
- color:#eee9dc;
- background:radial-gradient(ellipse at 50% 0%,#173a2a 0%,#0b2118 38%,#050e0a 100%);
- font-family:'DM Sans',sans-serif;
+.brand-copy{display:flex;flex-direction:column;gap:0}
+.brand-copy small{
+ font:600 8px/1.1 var(--sans);letter-spacing:.25em;color:var(--gold-bright);
 }
-.ambient-one{background:#c9a45f;opacity:.09}
-.ambient-two{background:#1d7950;opacity:.12}
-.topbar{
- min-height:254px;height:auto;padding:12px clamp(18px,4vw,64px);
- background:linear-gradient(110deg,#06170f 0%,#0d3021 52%,#07180f 100%);
- border-bottom:1px solid #c9a45f;box-shadow:0 8px 32px #0009,inset 0 1px #f0d89a18;
+.brand-copy strong{
+ font-size:clamp(20px,2.1vw,27px);line-height:.9;font-weight:700;
+ letter-spacing:.12em;color:#fff1d2;text-shadow:0 2px 12px #0008;
 }
-.brand{gap:18px}
-.brand-logo{
- width:230px;height:230px;max-width:32vw;max-height:230px;object-fit:contain;
- filter:drop-shadow(0 6px 14px #000b) drop-shadow(0 0 12px #c9a45f35);
+.hero-content h1{
+ font-family:var(--serif)!important;font-weight:600;
+ font-size:clamp(52px,7vw,88px);letter-spacing:-.035em;
 }
-.brand-copy strong,.lobby-card h3,.info-card h3,.action-btn span{
- font-family:'Cinzel',serif;font-weight:700;letter-spacing:1.8px;
+.hero-title{font-weight:600;letter-spacing:.14em}
+.section-heading h2,.compact-heading h2{
+ font-family:var(--serif)!important;font-weight:600;letter-spacing:.04em;
+ font-size:clamp(36px,4.5vw,54px);
 }
-.brand-copy strong{font-size:clamp(15px,1.7vw,22px);color:#f3e6c7;text-shadow:0 2px 12px #000}
-.brand-copy small{font-family:'DM Sans',sans-serif;color:#c5a96e;font-size:8px;letter-spacing:2.5px}
-.main-nav a,.sound-toggle{font-family:'DM Sans',sans-serif;font-weight:600;letter-spacing:1.5px}
-.main-nav a{
- color:#e6d6b4;background:#0b2118;border:1px solid #a88a514f;
- border-radius:2px;padding:11px 15px;
+.lobby-card h3,.info-card h3{
+ font-weight:700;letter-spacing:.1em;
 }
-.main-nav a:hover{color:#fff0c7;background:#17432f;border-color:var(--gold)}
-.balance-pill{background:#081a12;border:1px solid #b8944b;border-radius:3px;color:#f0d89a}
-.sound-toggle{color:#d1bd91}
-.vault-hero{
- border:1px solid #b8944b;border-radius:3px;
- box-shadow:0 24px 70px #000b,0 0 0 4px #c9a45f0c;
+.action-btn span{font-weight:700;letter-spacing:.1em}
+.enter-button{font-size:13px;font-weight:700;letter-spacing:.16em}
+.hero-kicker,.eyebrow,.hero-copy,.hero-footnote,.hero-corner,
+.game-status,.game-link,.main-nav a,.sound-toggle,.balance-pill,
+.table-topline,.bet-area label,.quick-bets button,.action-btn small,
+.panel-footer,.rules-strip,.footer{
+ font-family:var(--sans)!important;
 }
-.hero-shade{background:linear-gradient(90deg,#04110beF 0%,#071b14b8 48%,#071b1430 100%),linear-gradient(0deg,#06130e 0%,transparent 40%,#06130e30 100%)}
-.hero-content h1,.hero-title,.section-heading h2,.compact-heading h2{
- font-family:'Cinzel',serif;letter-spacing:3px;font-weight:600;
-}
-.hero-content h1{color:#f2ead9;text-shadow:0 4px 24px #000}
-.hero-content h1 em{color:#e1c27d;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 0 20px #c9a45f35}
-.hero-title{color:#e5c987}
-.hero-copy{color:#c9bea7;font-size:10px;letter-spacing:2.5px}
-.enter-button,.action-btn.primary{
- color:#17130b;background:linear-gradient(135deg,#f0d89a,#a78042);
- border:1px solid #f3dfa9;border-radius:2px;box-shadow:0 7px 22px #0007;
- font-family:'Cinzel',serif;letter-spacing:1.5px;
-}
-.enter-button:hover{background:linear-gradient(135deg,#fff0c2,#c19a57)}
-.eyebrow{color:#d8bd7e;letter-spacing:2.7px}
-.eyebrow span{background:linear-gradient(90deg,transparent,#b8944b)}
-.section-heading h2,.compact-heading h2{color:#f0e8d8;text-shadow:0 2px 18px #000}
-.section-heading h2 em,.compact-heading h2 em{color:#d9bd7d}
-.section-heading p{color:#b9b09c;letter-spacing:1.2px}
-.game-grid{gap:15px}
-.lobby-card{
- border:1px solid #9b7a443d;border-radius:3px;
- background:linear-gradient(155deg,#10291d,#08170f 72%);
- box-shadow:0 12px 28px #0007;transition:transform .25s,border-color .25s,box-shadow .25s;
-}
-a.lobby-card:hover{border-color:#d9bd7d;box-shadow:0 18px 38px #000a,0 0 22px #c9a45f18}
-.game-art{background:radial-gradient(ellipse at 50% 55%,#1c533a,#09180f 75%)}
-.game-art:after{border:1px solid #c9a45f55;box-shadow:inset 0 0 28px #c9a45f0b}
-.art-blackjack{background:linear-gradient(135deg,#174c35,#071b13)!important}
-.art-slots{background:linear-gradient(135deg,#35563a,#152a1b)!important}
-.art-roulette{background:linear-gradient(135deg,#3e4225,#142619)!important}
-.art-poker{background:linear-gradient(135deg,#173e30,#0b1a13)!important}
-.lobby-card h3{color:#e8d29e;font-size:14px}
-.lobby-card p{color:#c1b9a8}
-.game-link{color:#d3b879}
-.game-status{color:#a8d0ad}
-.game-status.soon{color:#c8b17c}
-.playing-card{box-shadow:0 8px 20px #000a}
-.art-chip{background:#17452f;color:#f4dfac;border-color:#d9bd7d}
-.slot-reels{border-color:#c9a45f;background:#09170f}
-.slot-reels b{background:linear-gradient(#f3e6c7,#c5a467);color:#1b1a10;border-radius:2px}
-.game-panel{
- border:1px solid #b8944b;border-radius:3px;overflow:hidden;
- background:linear-gradient(145deg,#10291d,#07150e 65%,#102318);
- box-shadow:0 22px 60px #000a,0 0 0 3px #c9a45f12;
-}
-.table-topline,.panel-footer{background:#07170f;border-color:#b8944b35}
-.felt{
- border:7px double #b8944b;border-radius:48% / 12%;
- background-image:linear-gradient(135deg,rgba(4,45,29,.68),rgba(3,25,16,.72)),url("../assets/images/casino/Blackjack-table.png");
- box-shadow:inset 0 0 80px #020b07c9,inset 0 0 0 2px #e0bc6a35,0 0 0 1px #050504;
-}
-.felt:before,.felt:after{border-color:#d4b36b30}
-.table-message{background:#06180fee;border-color:#c9a45f;color:#f0d89a;border-radius:2px;font-family:'Cinzel',serif}
-.table-emblem{opacity:.16}
-.bet-area label,.seat-label{font-family:'Cinzel',serif;color:#e4d4b2;letter-spacing:1.5px}
-.bet-input-wrap{border-radius:2px;background:#06160e;border-color:#a8894c}
-.bet-adjust{background:#173b29;color:#ead29b}
-.quick-bets button{
- border-radius:2px;background:#10291d;color:#d9c89e;border-color:#92733f88;
- font-family:'DM Sans',sans-serif;
-}
-.quick-bets button.selected,.quick-bets button:hover{background:#d2b476;color:#15130d;border-color:#f0d89a}
-.action-btn{
- border-radius:2px;background:linear-gradient(145deg,#173b29,#0a1c12);
- border-color:#9f804c;color:#eee3cb;
-}
-.action-btn:nth-child(2),.action-btn:nth-child(3),.action-btn:nth-child(4){background:linear-gradient(145deg,#143524,#091a11)}
-.action-btn span{font-size:11px;color:#e9d6a8}
-.action-btn small{color:#b8a47c}
-.action-btn.primary span,.action-btn.primary small{color:#20180b}
-.info-card{
- border:1px solid #9c7d493f;border-radius:3px;
- background:linear-gradient(135deg,#10291d,#09180f);
-}
-.info-card:nth-child(2),.info-card:nth-child(3){background:linear-gradient(135deg,#123323,#08170f)}
-.info-icon{color:#d7b978;font-size:22px;min-width:24px}
-.info-card h3{color:#e8d29e}
-.info-card p{color:#c2baa9}
-.rules-strip{background:#091a11;color:#c6ad78;border-color:#9d7b443d}
-.footer{border-color:#a8894c55;color:#a99876}
-.toast{background:#e4c783;color:#17130b;border-radius:2px}
-.hero-corner{color:#e0c787}
-@media(max-width:800px){
- .topbar{min-height:208px;padding:9px 14px}
- .brand-logo{width:185px;height:185px;max-height:185px;max-width:30vw}
-}
-@media(max-width:560px){
- .topbar{min-height:180px;padding:8px 10px}
- .brand{gap:9px}
- .brand-logo{width:157px;height:157px;max-height:157px;max-width:31vw}
- .brand-copy strong{font-size:clamp(10px,3vw,14px);letter-spacing:.8px}
- .brand-copy small{font-size:5px;letter-spacing:1px}
- .vault-hero{border-radius:2px}
- .lobby-card,.game-panel{border-radius:2px}
+.main-nav a{font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+@media(max-width:720px){
+ .brand-copy strong{font-size:20px;letter-spacing:.1em}
+ .brand-copy small{font-size:7px;letter-spacing:.22em}
 }
 @media(max-width:390px){
- .topbar{min-height:160px;padding:7px}
- .brand-logo{width:134px;height:134px;max-height:134px}
- .brand-copy strong{font-size:9px}
- .brand-copy small{font-size:4px}
+ .brand-copy strong{font-size:17px}
+ .brand-copy small{font-size:6px}
 }
