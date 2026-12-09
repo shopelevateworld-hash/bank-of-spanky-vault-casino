@@ -60,3 +60,60 @@ a.lobby-card:hover{transform:translateY(-5px);border-color:#e5c77f;box-shadow:0 
 .rules-strip{display:flex;justify-content:center;gap:clamp(14px,4vw,45px);padding:17px 10px;border:1px solid #b8944b30;border-top:0;background:#100f0b;color:#a99362;font-size:7px;letter-spacing:1.5px}
 @media(max-width:800px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main-nav{gap:13px;margin-right:14px}.vault-hero{height:500px}}
 @media(max-width:560px){.main-nav{display:none}.vault-hero{height:470px;min-height:0;margin-top:12px}.hero-content{padding:25px}.hero-content h1{letter-spacing:1px}.hero-copy{font-size:7px;letter-spacing:1.8px}.hero-corner{font-size:6px}.lobby-section,.game-section{padding-top:50px}.game-art{height:125px}.lobby-card-copy{padding:12px}.lobby-card h3{font-size:12px}.rules-strip{flex-wrap:wrap;line-height:1.5;gap:9px 17px;font-size:6px}.topbar-right{gap:7px}}
+
+
+/* BANK OF SPANKY — ASSET-DRIVEN VAULT INTERFACE */
+.vault-hero{
+  background-image:linear-gradient(90deg,rgba(5,5,4,.84),rgba(5,5,4,.22)),url("../images/casino/Golden%20vault%20doors.png"),url("../images/backgrounds/Main-casino-hero-background.png");
+  background-size:cover;background-position:center;
+}
+.hero-video{opacity:.42;mix-blend-mode:screen}
+.hero-shade{background:linear-gradient(90deg,#080705e8 0%,#0807058a 48%,#08070525 100%),linear-gradient(0deg,#080807 0%,transparent 38%,#08080728 100%)}
+.enter-button,.action-btn.primary{
+  background-image:linear-gradient(135deg,rgba(246,220,151,.88),rgba(145,99,35,.88)),url("../images/ui/Gold-casino-button-texture.png");
+  background-size:cover;background-position:center;border:1px solid #f3d994;
+}
+.game-panel{
+  background:linear-gradient(145deg,rgba(24,20,13,.96),rgba(7,7,6,.97)),url("../images/ui/Gold-panel-frame.png") center/100% 100% no-repeat;
+  border:1px solid #d1ad64;box-shadow:0 24px 80px #000c,0 0 0 3px #9b78372a,0 0 42px #b48a3a18;
+}
+.felt{
+  background-image:linear-gradient(rgba(4,30,20,.24),rgba(3,22,15,.48)),url("../images/casino/Blackjack-table.png");
+  background-size:cover;background-position:center;
+  box-shadow:inset 0 0 80px #020b07b8,inset 0 0 0 2px #e0bc6a45,0 0 0 1px #050504;
+}
+.felt-pattern{opacity:.07}
+.card.back{
+  background:linear-gradient(135deg,rgba(17,13,8,.25),rgba(17,13,8,.25)),url("../images/cards/Playing-card-back.png") center/cover, repeating-linear-gradient(45deg,#17130d 0 4px,#9d793d 5px 6px,#17130d 7px 10px);
+  border:2px solid #e2c47f;box-shadow:0 5px 16px #000a,0 0 12px #e3c47a28;
+}
+.balance-pill .coin{
+  display:inline-block;width:22px;height:22px;flex:0 0 22px;font-size:0;
+  background:url("../images/chips/Vault-casino-coin-SMALL.png") center/contain no-repeat;
+  filter:drop-shadow(0 0 5px #d9b45d55);
+}
+.quick-bets button{position:relative;padding-top:8px;padding-bottom:8px}
+.quick-bets button:before{
+  content:"";display:inline-block;width:12px;height:12px;vertical-align:-3px;margin-right:4px;
+  background:url("../images/chips/SPANKY-casino-betting-chips.png") center/contain no-repeat;
+}
+.quick-bets button.selected{box-shadow:inset 0 0 12px #d4ad5b25,0 0 9px #d4ad5b18}
+.player-seat .seat-icon{
+  display:inline-grid;place-items:center;width:34px;height:34px;margin-left:4px;
+  background:url("../images/ui/Player-avatar-frame.png") center/contain no-repeat;
+  color:#f6d995;font-size:13px;text-shadow:0 1px 5px #000;
+}
+.table-emblem{background:url("../images/chips/Vault-casino-coin-SMALL.png") center/contain no-repeat;border:0;box-shadow:none;opacity:.2}
+.table-emblem span,.table-emblem small,.table-emblem i{display:none}
+.game-art.art-blackjack{background:linear-gradient(0deg,#09080666,#09080666),url("../images/casino/Blackjack-table.png") center/cover}
+.game-art.art-slots{background:linear-gradient(0deg,#09080666,#09080666),url("../images/casino/Golden%20vault%20doors.png") center/cover}
+.game-art:after{border-color:#e1c47b70;box-shadow:inset 0 0 24px #d5b66b12}
+@media(max-width:560px){
+  .vault-hero{
+    background-image:linear-gradient(0deg,rgba(5,5,4,.72),rgba(5,5,4,.3)),url("../images/backgrounds/Mobile-casino-background.png");
+    background-position:center;background-size:cover;
+  }
+  .hero-video{opacity:.18}
+  .felt{background-position:center;background-size:cover}
+  .quick-bets button:before{width:10px;height:10px}
+}
