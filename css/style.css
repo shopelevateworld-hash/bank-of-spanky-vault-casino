@@ -251,3 +251,40 @@ a.lobby-card:hover{border-color:#d9bd7d;box-shadow:0 18px 38px #000a,0 0 22px #c
  .quick-bets button{font-size:8px}
  .panel-footer span:last-child{max-width:48%;text-align:right}
 }
+
+
+/* LOGO EMPHASIS — ENLARGE WITHOUT RESIZING THE HEADER BANNER */
+.brand{position:relative}
+.brand-logo{
+  position:relative;
+  z-index:4;
+  transform:scale(1.6);
+  transform-origin:center center;
+  margin-right:44px;
+  transition:filter .25s ease;
+  will-change:transform;
+}
+.brand-logo:hover{
+  animation:spanky-logo-wiggle .72s ease-in-out;
+  filter:drop-shadow(0 4px 10px #000b) drop-shadow(0 0 14px #f0d89a88);
+}
+@keyframes spanky-logo-wiggle{
+  0%,100%{transform:scale(1.6) rotate(0deg)}
+  18%{transform:scale(1.6) rotate(-4deg)}
+  38%{transform:scale(1.6) rotate(3deg)}
+  58%{transform:scale(1.6) rotate(-2.5deg)}
+  78%{transform:scale(1.6) rotate(1.5deg)}
+}
+@media(max-width:800px){
+  .brand-logo{margin-right:38px}
+}
+@media(max-width:560px){
+  .brand-logo{margin-right:32px}
+}
+@media(max-width:390px){
+  .brand-logo{margin-right:29px}
+}
+@media(prefers-reduced-motion:reduce){
+  .brand-logo{transition:none}
+  .brand-logo:hover{animation:none}
+}
