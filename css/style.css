@@ -288,3 +288,13 @@ a.lobby-card:hover{border-color:#d9bd7d;box-shadow:0 18px 38px #000a,0 0 22px #c
   .brand-logo{transition:none}
   .brand-logo:hover{animation:none}
 }
+
+/* SEPARATE BLACKJACK TABLE PAGE */
+.header-enter{padding:11px 16px;text-decoration:none;font-size:10px;white-space:nowrap}
+.blackjack-page{max-width:1120px;padding-top:22px}
+.back-to-vault{display:inline-block;margin:5px 0 18px;color:#d8bd7e;text-decoration:none;font-size:9px;letter-spacing:1.6px}
+.back-to-vault:hover{color:#fff0c7}
+.blackjack-page .game-section{padding-top:0}
+.blackjack-page .compact-heading{padding-top:8px}
+.blackjack-page .below-grid{margin-top:18px}
+@media(max-width:720px){.header-enter{padding:9px 10px;font-size:8px}.blackjack-page{padding-top:15px}}
