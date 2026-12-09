@@ -84,7 +84,7 @@ a.lobby-card:hover{transform:translateY(-5px);border-color:#e5c77f;box-shadow:0 
 }
 .felt-pattern{opacity:.07}
 .card.back{
-  background:linear-gradient(135deg,rgba(17,13,8,.25),rgba(17,13,8,.25)),url("../assets/images/cards/Playing-card-back.png") center/cover, repeating-linear-gradient(45deg,#17130d 0 4px,#9d793d 5px 6px,#17130d 7px 10px);
+  background:linear-gradient(135deg,rgba(17,13,8,.25),rgba(17,13,8,.25)),url("../assets/images/cards/faces/Playing-card-back.png") center/cover, repeating-linear-gradient(45deg,#17130d 0 4px,#9d793d 5px 6px,#17130d 7px 10px);
   border:2px solid #e2c47f;box-shadow:0 5px 16px #000a,0 0 12px #e3c47a28;
 }
 .balance-pill .coin{
