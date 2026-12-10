@@ -1,0 +1,41 @@
+/* BLACKJACK PLAYER LOBBY — FIRST-STAGE UI / DEMO DATA */
+.blackjack-stage{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:14px;align-items:stretch}
+.blackjack-stage>.game-section{min-width:0}
+.blackjack-stage .game-panel{height:calc(100% - 0px)}
+.player-lobby{align-self:stretch;min-width:0;margin-top:0;padding:15px 13px 12px;background:linear-gradient(165deg,#10291d 0%,#07160f 72%,#0c2117 100%);border:1px solid #b8944b70;box-shadow:0 18px 48px #0008,inset 0 1px #f0d89a16;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.player-lobby:before{content:"";position:absolute;inset:6px;border:1px solid #c9a45f20;pointer-events:none}
+.lobby-topline,.lobby-footer{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;color:#cdb77f;font-size:7px;letter-spacing:1.3px}
+.lobby-live{display:flex;align-items:center;gap:7px}
+.lobby-live i,.profile-status{width:6px;height:6px;border-radius:50%;background:#8ac99a;box-shadow:0 0 9px #8ac99a;display:inline-block}
+.lobby-count{color:#f0d89a;font-variant-numeric:tabular-nums}
+.lobby-profile{position:relative;text-align:center;padding:21px 4px 17px}
+.profile-image-wrap{width:94px;height:94px;margin:0 auto 12px;padding:4px;border:1px solid #d2b36f;border-radius:50%;background:linear-gradient(145deg,#d9bd7d,#594321);box-shadow:0 0 0 4px #c9a45f12,0 8px 22px #0009;position:relative}
+.profile-image-wrap:before{content:"";position:absolute;inset:5px;border:1px solid #f4dda0;border-radius:50%;pointer-events:none;z-index:1}
+.profile-image-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;background:#0b1d14}
+.profile-status{position:absolute;right:3px;bottom:7px;width:12px;height:12px;border:2px solid #0b2117;z-index:2}
+.profile-name{font-family:'Cormorant Garamond',Georgia,serif;color:#f1dfb5;font-size:16px;font-weight:700;letter-spacing:.09em}
+.profile-tag{margin-top:4px;color:#d0b77e;font-size:7px;letter-spacing:1.1px}
+.profile-id{display:inline-block;margin-top:9px;padding:5px 7px;border:1px solid #a8894c55;color:#9e987f;font-size:6px;letter-spacing:1.1px}
+.lobby-divider{display:flex;align-items:center;gap:8px;margin:1px 0 9px;color:#cbb47d;font-size:7px;letter-spacing:1.4px;white-space:nowrap}
+.lobby-divider i{height:1px;flex:1;background:linear-gradient(90deg,#b8944b70,transparent)}
+.seat-list{display:grid;gap:5px}
+.seat-entry{min-width:0;display:flex;align-items:center;gap:7px;padding:7px 5px;background:#06160f88;border:1px solid #a8894c24}
+.seat-number{width:14px;color:#8e805e;font-size:7px;font-variant-numeric:tabular-nums}
+.seat-avatar,.seat-empty{width:27px;height:27px;flex:0 0 27px;border:1px solid #b8944b88;border-radius:50%;overflow:hidden;display:grid;place-items:center;color:#bba36d;background:#0d2419}
+.seat-avatar img{width:100%;height:100%;object-fit:cover}
+.seat-empty{border-style:dashed;font-size:15px;color:#907849}
+.seat-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:3px}
+.seat-copy b{font-size:7px;letter-spacing:.7px;color:#e5d7b9;white-space:nowrap}
+.seat-copy small{font-size:6px;letter-spacing:.5px;color:#8f927d;white-space:nowrap}
+.seat-state{font-size:6px;letter-spacing:.7px;color:#9bd0a3}
+.seat-state.open{color:#9b8d6b}
+.access-preview{display:flex;align-items:center;gap:9px;padding:10px 7px;border:1px solid #b8944b35;background:#091b12}
+.access-icon{width:25px;height:25px;display:grid;place-items:center;border:1px solid #b8944b70;border-radius:50%;color:#d8bd7e;font-size:15px}
+.access-preview div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.access-preview b{font-size:6px;letter-spacing:.8px;color:#e4d3ad}
+.access-preview small{font-size:5px;line-height:1.5;letter-spacing:.5px;color:#a99876}
+.lobby-note{margin:9px 1px 13px;color:#8f9888;font-size:7px;line-height:1.6}
+.lobby-footer{margin-top:auto;padding-top:9px;border-top:1px solid #b8944b30;color:#9d895d;font-size:6px}
+@media(max-width:980px){.blackjack-stage{grid-template-columns:minmax(0,1fr) 200px;gap:10px}.player-lobby{padding:12px 9px}.profile-image-wrap{width:82px;height:82px}}
+@media(max-width:760px){.blackjack-stage{grid-template-columns:1fr}.player-lobby{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start}.lobby-topline,.lobby-footer{grid-column:1/-1}.lobby-profile{padding:14px 4px}.player-lobby>.lobby-divider:nth-of-type(1),.seat-list{grid-column:2;grid-row:2}.player-lobby>.lobby-divider:nth-of-type(1){align-self:start;margin-top:13px}.seat-list{margin-top:35px}.player-lobby>.lobby-divider:nth-of-type(2),.access-preview,.lobby-note{grid-column:1/-1}.player-lobby>.lobby-divider:nth-of-type(2){margin-top:10px}.lobby-footer{margin-top:8px}}
+@media(max-width:460px){.player-lobby{grid-template-columns:1fr}.player-lobby>.lobby-divider:nth-of-type(1),.seat-list,.player-lobby>.lobby-divider:nth-of-type(2),.access-preview,.lobby-note{grid-column:1;grid-row:auto}.player-lobby>.lobby-divider:nth-of-type(1){margin-top:0}.seat-list{margin-top:0}.lobby-profile{padding:12px 4px}.profile-image-wrap{width:76px;height:76px}}
