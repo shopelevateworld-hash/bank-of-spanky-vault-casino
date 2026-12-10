@@ -12,6 +12,7 @@
   <link rel="icon" type="image/png" href="assets/images/ui/logo-small.png">
   <link rel="preload" as="image" href="assets/images/casino/Blackjack-table%2002.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/blackjack-lobby.css">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -28,7 +29,8 @@
   </header>
   <main class="page-shell blackjack-page">
     <a class="back-to-vault" href="index.html#games">← BACK TO THE GAMING FLOOR</a>
-<section id="blackjack" class="game-section">
+<div class="blackjack-stage">
+    <section id="blackjack" class="game-section">
       <div class="section-heading compact-heading">
         <div class="eyebrow"><span></span> PRIVATE TABLE 01 <span></span></div>
         <h2>BLACKJACK <em>21</em></h2>
@@ -72,6 +74,28 @@
       </section>
       <div class="rules-strip"><span>♠ BLACKJACK PAYS 3:2</span><span>♛ DEALER STANDS ON 17</span><span>◆ PUSH RETURNS YOUR WAGER</span></div>
     </section>
+    <aside class="player-lobby" aria-label="Table player lobby">
+      <div class="lobby-topline"><span class="lobby-live"><i></i> TABLE LOBBY</span><span class="lobby-count">01 / 05</span></div>
+      <div class="lobby-profile">
+        <div class="profile-image-wrap"><img src="https://raw.githubusercontent.com/shopelevateworld-hash/bank-of-spanky-vault-casino/main/assets/images/NFTs/NYM%20%2300001.png" alt="NOT YOUR MONEY NFT profile placeholder"><span class="profile-status"></span></div>
+        <div class="profile-name">VAULT PLAYER</div>
+        <div class="profile-tag">NOT YOUR MONEY HOLDER</div>
+        <div class="profile-id">NFT PROFILE PREVIEW</div>
+      </div>
+      <div class="lobby-divider"><span>AT THIS TABLE</span><i></i></div>
+      <div class="seat-list">
+        <div class="seat-entry occupied"><span class="seat-number">01</span><span class="seat-avatar"><img src="https://raw.githubusercontent.com/shopelevateworld-hash/bank-of-spanky-vault-casino/main/assets/images/NFTs/NYM%20%2300001.png" alt=""></span><span class="seat-copy"><b>YOU</b><small>YOUR SEAT</small></span><span class="seat-state">SEATED</span></div>
+        <div class="seat-entry"><span class="seat-number">02</span><span class="seat-empty">+</span><span class="seat-copy"><b>OPEN SEAT</b><small>AWAITING PLAYER</small></span><span class="seat-state open">OPEN</span></div>
+        <div class="seat-entry"><span class="seat-number">03</span><span class="seat-empty">+</span><span class="seat-copy"><b>OPEN SEAT</b><small>AWAITING PLAYER</small></span><span class="seat-state open">OPEN</span></div>
+        <div class="seat-entry"><span class="seat-number">04</span><span class="seat-empty">+</span><span class="seat-copy"><b>OPEN SEAT</b><small>AWAITING PLAYER</small></span><span class="seat-state open">OPEN</span></div>
+        <div class="seat-entry"><span class="seat-number">05</span><span class="seat-empty">+</span><span class="seat-copy"><b>OPEN SEAT</b><small>AWAITING PLAYER</small></span><span class="seat-state open">OPEN</span></div>
+      </div>
+      <div class="lobby-divider"><span>PLAYER ACCESS</span><i></i></div>
+      <div class="access-preview"><span class="access-icon">◇</span><div><b>WALLET NOT CONNECTED</b><small>GRAVEMINT NFT CHECK · COMING LATER</small></div></div>
+      <p class="lobby-note">Profile artwork is a temporary NFT placeholder. Wallet login, ownership verification and live multiplayer presence are not connected yet.</p>
+      <div class="lobby-footer"><span>PRIVATE TABLE 01</span><span>DEMO LOBBY</span></div>
+    </aside>
+    </div>
     <section class="below-grid">
       <div class="info-card"><span class="info-icon">♠</span><div><h3>KNOW THE GAME</h3><p>Get as close to 21 as you can without going over. Beat the house to claim the pot.</p></div></div>
       <div class="info-card"><span class="info-icon">✦</span><div><h3>VAULT RULES</h3><p>Blackjack pays 3:2. A tie returns your wager. Dealer stands on 17. Double down is available on your first two cards.</p></div></div>
