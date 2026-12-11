@@ -426,3 +426,33 @@ body.blackjack-app{
  .blackjack-app .table-message{bottom:calc(2% + 120px);font-size:6px}
  .blackjack-app .player-zone{bottom:calc(2% + 165px)}
 }
+
+
+/* SPANKY DEALER FEATURE + OPEN TABLE CONTROLS */
+.blackjack-app .game-panel{grid-template-rows:34px minmax(0,1fr) auto 29px}
+.blackjack-app .dealer-zone{top:2%;min-height:0}
+.blackjack-app .dealer-zone>.seat-label{margin-top:2px}
+.blackjack-app .dealer-zone .hand{margin-top:3px}
+.spanky-dealer{position:relative;width:clamp(66px,7vw,100px);height:clamp(68px,10vh,112px);margin:0 auto 2px;z-index:4;filter:drop-shadow(0 8px 12px #000b);transition:filter .25s,transform .25s}
+.spanky-dealer img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.spanky-dealer.is-speaking{filter:drop-shadow(0 0 13px #f4d58a) drop-shadow(0 8px 12px #000b);animation:spanky-dealer-talk .42s ease-in-out infinite alternate}
+@keyframes spanky-dealer-talk{from{transform:translateY(0) scale(1)}to{transform:translateY(-3px) scale(1.025)}}
+.dealer-voice-toggle{position:absolute;right:-8px;bottom:5px;width:27px;height:27px;border:1px solid #f0d89a;border-radius:50%;background:linear-gradient(145deg,#f1d99c,#9b7133);color:#171108;font-size:13px;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 12px #0009;transition:transform .2s,box-shadow .2s}
+.dealer-voice-toggle:hover{transform:scale(1.13);box-shadow:0 0 16px #f0d89a99}
+.dealer-speaking{position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%);padding:4px 7px;border:1px solid #e0c17b;background:#07170f;color:#f4d995;font:700 6px 'DM Sans',sans-serif;letter-spacing:1px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.spanky-dealer.is-speaking .dealer-speaking{opacity:1}
+.blackjack-app .controls{position:relative;inset:auto;left:auto;right:auto;bottom:auto;z-index:6;display:grid;grid-template-columns:minmax(190px,.72fr) minmax(0,2fr);margin:0 10px 8px;padding:9px 14px;border-radius:12px;background:linear-gradient(115deg,rgba(3,17,11,.94),rgba(8,26,18,.88));backdrop-filter:blur(12px)}
+.blackjack-app .table-message{bottom:calc(2.5% + 8px)}
+.blackjack-app .player-zone{bottom:clamp(105px,17%,145px)}
+@media(max-width:900px){.blackjack-app .controls{grid-template-columns:145px minmax(0,1fr);margin-inline:7px;padding:7px}}
+@media(max-width:700px){
+ .blackjack-app .game-panel{grid-template-rows:30px minmax(0,1fr) auto 25px}
+ .blackjack-app .controls{grid-template-columns:1fr;margin:0 5px 5px;padding:6px 7px;gap:5px}
+ .blackjack-app .spanky-dealer{width:54px;height:57px;margin-bottom:0}
+ .blackjack-app .dealer-zone{top:2%}
+ .blackjack-app .dealer-zone .hand{margin-top:1px}
+ .blackjack-app .player-zone{bottom:calc(2% + 145px)}
+ .blackjack-app .table-message{bottom:calc(2% + 110px)}
+ .blackjack-app .dealer-voice-toggle{width:23px;height:23px;font-size:11px;right:-7px}
+}
+@media(max-height:650px) and (min-width:701px){.blackjack-app .spanky-dealer{width:58px;height:60px}}
