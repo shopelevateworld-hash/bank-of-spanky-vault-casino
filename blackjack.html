@@ -45,6 +45,11 @@
         <div class="felt">
           <div class="felt-pattern"></div>
           <div class="dealer-zone">
+            <div class="spanky-dealer" id="spankyDealer">
+              <img src="assets/images/casino/Spanky/Spanky.png" alt="Spanky, the Bank of Spanky casino dealer">
+              <button class="dealer-voice-toggle" id="dealerVoiceToggle" type="button" aria-label="Mute Spanky dealer voice" aria-pressed="true" title="Mute or play Spanky's dealer voice">🔊</button>
+              <span class="dealer-speaking" aria-hidden="true">DEALER SPEAKING</span>
+            </div>
             <div class="seat-label"><span class="seat-icon">♛</span><span>THE HOUSE</span></div>
             <div class="hand" id="dealerHand" aria-label="Dealer cards"><div class="empty-card">THE HOUSE<br>AWAITS</div></div>
             <div class="hand-score" id="dealerScore"></div>
@@ -61,6 +66,7 @@
             <div class="seat-label player-seat"><span>THE PLAYER</span><span class="seat-icon">♠</span></div>
           </div>
           <div class="table-message" id="tableMessage">THE VAULT IS OPEN. PLACE YOUR BET.</div>
+        </div>
         <div class="controls">
           <div class="bet-area">
             <label for="betAmount">YOUR WAGER <small>VIRTUAL CREDITS</small></label>
@@ -74,8 +80,6 @@
             <button class="action-btn" id="doubleBtn" type="button" disabled><span>DOUBLE</span><small>DOUBLE DOWN</small></button>
           </div>
         </div>
-        </div>
-
         <div class="panel-footer"><span>♜ PLAY SMART. PLAY SPANKY.</span><span>VIRTUAL CREDITS ONLY · NO CASH VALUE</span></div>
       </section>
       <div class="rules-strip"><span>♠ BLACKJACK PAYS 3:2</span><span>♛ DEALER STANDS ON 17</span><span>◆ PUSH RETURNS YOUR WAGER</span></div>
