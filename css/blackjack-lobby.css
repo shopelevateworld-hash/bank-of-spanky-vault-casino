@@ -1221,3 +1221,32 @@ body.blackjack-app{
   .blackjack-app .hand .card{margin-left:-6px!important}
   .blackjack-app .hand .card:first-child{margin-left:0!important}
 }
+
+
+/* INTERACTION HOTFIX: restore click/tap input above the felt and visual layers */
+.blackjack-app .game-panel{isolation:isolate!important}
+.blackjack-app .controls{
+  position:absolute!important;
+  z-index:200!important;
+  pointer-events:auto!important;
+}
+.blackjack-app .controls *,
+.blackjack-app .controls button,
+.blackjack-app .controls input{
+  pointer-events:auto!important;
+}
+.blackjack-app .bet-area,
+.blackjack-app .action-area{
+  position:relative!important;
+  z-index:201!important;
+  pointer-events:auto!important;
+}
+.blackjack-app .controls button{
+  position:relative!important;
+  z-index:202!important;
+  cursor:pointer!important;
+  touch-action:manipulation!important;
+}
+.blackjack-app .controls button:disabled{
+  cursor:not-allowed!important;
+}
