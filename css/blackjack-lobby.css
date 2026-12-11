@@ -225,3 +225,8 @@ body.blackjack-app{
 @media(max-width:760px){
  .bot-avatar{width:23px;height:23px;flex-basis:23px;font-size:7px}
 }
+
+/* DEMO CREDIT REFILL */
+.refill-credits{margin-top:6px;width:100%;padding:6px 8px;border:1px solid #d8b66d;background:#241d0e;color:#f2d48e;font:700 8px Cinzel,serif;letter-spacing:1px;cursor:pointer}
+.refill-credits[hidden]{display:none}
+.refill-credits:hover{background:#3a2b10;box-shadow:0 0 12px #d8b66d35}
