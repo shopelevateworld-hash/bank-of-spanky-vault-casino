@@ -151,6 +151,29 @@
     if (score(player) > 21) { active = false; say("DOUBLE DOWN. BUST. THE HOUSE TAKES THE WAGER.", "BUST"); toast("DOUBLE DOWN · BUST"); render(); }
     else { render(); stand(); }
   }
+  // Local-only simulated lobby activity. These are demo bots, not real users.
+  const botActivities = [
+    {label:"PLAYING", cls:"is-playing"},
+    {label:"WATCHING", cls:"is-waiting"},
+    {label:"BETTING", cls:"is-betting"},
+    {label:"ON STAND", cls:"is-waiting"}
+  ];
+  const botStates = Array.from(document.querySelectorAll(".bot-state"));
+  let botTick = 0;
+  function updateDemoBots() {
+    botStates.forEach((el, index) => {
+      const activity = botActivities[(botTick + index * 2) % botActivities.length];
+      el.textContent = activity.label;
+      el.classList.remove("is-playing","is-waiting","is-betting");
+      el.classList.add(activity.cls);
+    });
+    botTick++;
+  }
+  if (botStates.length) {
+    updateDemoBots();
+    window.setInterval(updateDemoBots, 4200);
+  }
+
   $("dealBtn").addEventListener("click", startRound);
   $("hitBtn").addEventListener("click", hit);
   $("standBtn").addEventListener("click", stand);
