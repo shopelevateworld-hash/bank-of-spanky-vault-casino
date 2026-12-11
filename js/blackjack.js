@@ -12,6 +12,41 @@
   let active = false;
   let soundOn = false;
   let audioContext = null;
+  let voiceEnabled = false;
+  let voiceQueue = [];
+  let voicePlaying = false;
+  const dealerVoiceFiles = {
+    welcome: "WELCOME.mp3",
+    placeBets: "PLACE YOUR BETS.mp3",
+    noMoreBets: "NO MORE BETS.mp3",
+    cardsDealt: "CARDS DEALT.mp3",
+    playersTurn: "PLAYER'S TURN.mp3",
+    playerHits: "PLAYER HITS.mp3",
+    playerStands: "PLAYER STANDS.mp3",
+    playerBlackjack: "PLAYER BLACKJACK.mp3",
+    playerBusts: "PLAYER BUSTS.mp3",
+    dealersTurn: "DEALER'S TURN.mp3",
+    playerWins: "PLAYER WINS.mp3",
+    dealerWins: "DEALER WINS.mp3"
+  };
+  function playDealerVoice(key) {
+    if (!voiceEnabled || !dealerVoiceFiles[key]) return;
+    voiceQueue.push("assets/AUDIO/" + encodeURIComponent(dealerVoiceFiles[key]).replace(/'/g, "%27"));
+    playNextDealerVoice();
+  }
+  function playNextDealerVoice() {
+    if (!voiceEnabled || voicePlaying || !voiceQueue.length) return;
+    const src = voiceQueue.shift();
+    const audio = new Audio(src);
+    voicePlaying = true;
+    audio.addEventListener("ended", () => { voicePlaying = false; playNextDealerVoice(); }, {once:true});
+    audio.addEventListener("error", () => { voicePlaying = false; playNextDealerVoice(); }, {once:true});
+    audio.play().catch(() => { voicePlaying = false; });
+  }
+  function clearDealerVoiceQueue() {
+    voiceQueue = [];
+    voicePlaying = false;
+  }
 
   const balanceEl = $("balance");
   const betInput = $("betAmount");
@@ -125,9 +160,9 @@
   }
   function hit() {
     if (!active) return;
-    player.push(draw()); playTone(620);
+    player.push(draw()); playTone(620); playDealerVoice("playerHits");
     if (score(player) > 21) {
-      active = false; say("BUST. THE HOUSE CLAIMS THE WAGER.", "BUST"); toast("OVER 21 · WAGER LOST"); playTone(150,.22,"triangle");
+      active = false; say("BUST. THE HOUSE CLAIMS THE WAGER.", "BUST"); toast("OVER 21 · WAGER LOST"); playTone(150,.22,"triangle"); playDealerVoice("playerBusts"); playDealerVoice("dealerWins");
     } else if (score(player) === 21) stand();
     render();
   }
@@ -140,18 +175,18 @@
       const blackjack = isBlackjack(player);
       const payout = blackjack ? wager * 2.5 : wager * 2;
       balance += payout; say(blackjack ? "BLACKJACK! THE VAULT PAYS 3:2." : "YOU BEAT THE HOUSE. COLLECT YOUR CREDITS.", "YOU WIN");
-      toast("YOU WIN · + " + fmt(payout - wager)); playTone(780,.18);
+      toast("YOU WIN · + " + fmt(payout - wager)); playTone(780,.18); playDealerVoice(blackjack ? "playerBlackjack" : "playerWins");
     } else if (p === d) {
       balance += wager; say("A PUSH. YOUR WAGER RETURNS TO THE VAULT.", "PUSH"); toast("TIE · WAGER RETURNED");
     } else {
-      say("THE HOUSE TAKES THE HAND. COME BACK STRONGER.", "HOUSE WINS"); toast("THE HOUSE WINS"); playTone(150,.22,"triangle");
+      say("THE HOUSE TAKES THE HAND. COME BACK STRONGER.", "HOUSE WINS"); toast("THE HOUSE WINS"); playTone(150,.22,"triangle"); playDealerVoice("dealerWins");
     }
     updateBalance(); render();
   }
   function doubleDown() {
     if (!active || player.length !== 2 || balance < wager) return;
     balance -= wager; wager *= 2; updateBalance(); player.push(draw()); playTone(700);
-    if (score(player) > 21) { active = false; say("DOUBLE DOWN. BUST. THE HOUSE TAKES THE WAGER.", "BUST"); toast("DOUBLE DOWN · BUST"); render(); }
+    if (score(player) > 21) { active = false; say("DOUBLE DOWN. BUST. THE HOUSE TAKES THE WAGER.", "BUST"); toast("DOUBLE DOWN · BUST"); playDealerVoice("playerBusts"); playDealerVoice("dealerWins"); render(); }
     else { render(); stand(); }
   }
   // Local-only simulated lobby activity. These are demo bots, not real users.
