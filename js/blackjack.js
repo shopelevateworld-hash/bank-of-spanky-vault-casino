@@ -61,7 +61,7 @@
   }
   function renderCard(card, hidden = false) {
     const base = "assets/images/cards/faces/";
-    if (hidden) return '<div class="card back card-image-wrap" aria-label="Hidden card"><img class="card-art card-back-art" src="' + base + 'Playing-card-back.png" alt=""></div>';
+    if (hidden) return '<div class="card back card-image-wrap" aria-label="Hidden card"><img class="card-art card-back-art" src="' + base + 'card-back.png" alt=""></div>';
     const red = card.suit === "♥" || card.suit === "♦" ? " red" : "";
     const filename = cardAssetName(card);
     const missing = ["10-CLUB.png","10-DIAMOND.png","9-HEART.png","K-DIAMOND.png"];
