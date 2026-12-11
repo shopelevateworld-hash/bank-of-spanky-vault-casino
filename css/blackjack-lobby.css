@@ -230,3 +230,43 @@ body.blackjack-app{
 .refill-credits{margin-top:6px;width:100%;padding:6px 8px;border:1px solid #d8b66d;background:#241d0e;color:#f2d48e;font:700 8px Cinzel,serif;letter-spacing:1px;cursor:pointer}
 .refill-credits[hidden]{display:none}
 .refill-credits:hover{background:#3a2b10;box-shadow:0 0 12px #d8b66d35}
+
+
+/* PRIVATE TABLE + EXPANDED PLAYER LOBBY — FINAL DESKTOP PASS */
+@media(min-width:701px){
+  .blackjack-app .blackjack-stage{grid-template-columns:minmax(0,1fr) clamp(278px,25vw,330px);gap:clamp(12px,1.5vw,22px)}
+  .blackjack-app .player-lobby{padding:18px 17px 14px;border-radius:18px;background:linear-gradient(155deg,rgba(16,41,29,.94),rgba(5,19,13,.94) 72%,rgba(12,33,23,.96));box-shadow:0 18px 48px #0009,inset 0 1px #f0d89a20}
+  .blackjack-app .player-lobby:before{inset:8px;border-radius:13px}
+  .blackjack-app .lobby-topline,.blackjack-app .lobby-footer{font-size:8px}
+  .blackjack-app .lobby-profile{padding:17px 4px 15px}
+  .blackjack-app .profile-image-wrap{width:clamp(108px,10vw,138px);height:clamp(108px,10vw,138px);padding:5px;margin-bottom:10px}
+  .blackjack-app .profile-name{font-size:19px}
+  .blackjack-app .profile-tag{font-size:8px}
+  .blackjack-app .profile-id{font-size:7px}
+  .blackjack-app .lobby-divider{font-size:8px;margin-bottom:11px}
+  .blackjack-app .seat-list{gap:7px}
+  .blackjack-app .seat-entry{gap:10px;padding:8px 7px;border-radius:9px}
+  .blackjack-app .seat-number{width:18px;font-size:8px}
+  .blackjack-app .seat-avatar,.blackjack-app .seat-empty,.blackjack-app .bot-avatar{width:38px;height:38px;flex-basis:38px}
+  .blackjack-app .bot-avatar{font-size:11px}
+  .blackjack-app .seat-copy b{font-size:9px}
+  .blackjack-app .seat-copy small{font-size:7px}
+  .blackjack-app .seat-state{font-size:7px}
+  .blackjack-app .access-preview{padding:12px 9px;border-radius:8px}
+  .blackjack-app .access-preview b{font-size:7px}
+  .blackjack-app .access-preview small{font-size:6px}
+  .blackjack-app .lobby-note{font-size:7px;line-height:1.7;margin:10px 2px 12px}
+  .blackjack-app .game-panel{max-width:100%;border-radius:16px}
+  .blackjack-app .felt{border-radius:48% / 19%;margin:10px 15px;border-width:6px}
+  .blackjack-app .card{width:clamp(58px,5.1vw,76px);height:clamp(84px,11vh,112px)}
+  .blackjack-app .hand{min-height:clamp(88px,12vh,120px);gap:8px}
+  .blackjack-app .empty-card{width:76px;height:94px}
+}
+@media(min-width:701px) and (max-width:1100px){
+  .blackjack-app .blackjack-stage{grid-template-columns:minmax(0,1fr) 270px}
+  .blackjack-app .profile-image-wrap{width:104px;height:104px}
+  .blackjack-app .card{width:55px;height:80px}
+}
+@media(max-width:700px){
+  .blackjack-app .card{width:clamp(43px,10vw,58px);height:clamp(62px,12vh,82px)}
+}
