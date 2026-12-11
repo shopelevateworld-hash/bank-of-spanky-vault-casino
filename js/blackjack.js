@@ -71,6 +71,9 @@
     return '<div class="card' + red + '"><span class="rank">' + card.rank + '</span><span class="suit">' + card.suit + '</span><span class="corner-bottom">' + card.rank + card.suit + '</span></div>';
   }
   function render() {
+    const currentBet = Number(betInput.value);
+    const validBet = Number.isFinite(currentBet) && currentBet >= 10 && currentBet % 10 === 0 && currentBet <= balance;
+    $("refillCredits").hidden = balance >= 10;
     $("playerHand").innerHTML = player.length ? player.map(c => renderCard(c)).join("") : '<div class="empty-card">YOUR SEAT<br>IS WAITING</div>';
     $("dealerHand").innerHTML = dealer.length ? dealer.map((c, i) => renderCard(c, active && i === 1)).join("") : '<div class="empty-card">THE HOUSE<br>AWAITS</div>';
     $("playerScore").textContent = player.length ? "YOUR TOTAL · " + score(player) : "";
@@ -78,7 +81,7 @@
     $("hitBtn").disabled = !active;
     $("standBtn").disabled = !active;
     $("doubleBtn").disabled = !active || player.length !== 2 || balance < wager;
-    $("dealBtn").disabled = active || balance < 10;
+    $("dealBtn").disabled = active || balance < 10 || !validBet;
     betInput.disabled = active;
     document.querySelectorAll(".quick-bets button,.bet-adjust").forEach(el => el.disabled = active);
   }
@@ -180,7 +183,19 @@
   $("doubleBtn").addEventListener("click", doubleDown);
   $("betDown").addEventListener("click", () => setBet(Number(betInput.value) - 10));
   $("betUp").addEventListener("click", () => setBet(Number(betInput.value) + 10));
-  betInput.addEventListener("change", () => setBet(betInput.value));
+  betInput.addEventListener("input", () => {
+    const amount = Number(betInput.value);
+    document.querySelectorAll(".quick-bets button").forEach(b => b.classList.toggle("selected", Number(b.dataset.bet) === amount));
+    render();
+  });
+  betInput.addEventListener("change", () => { setBet(betInput.value); render(); });
+  $("refillCredits").addEventListener("click", () => {
+    if (active) return;
+    balance = STARTING_CREDITS;
+    updateBalance(); setBet(50); render();
+    say("YOUR DEMO VAULT HAS BEEN REFILLED.", "CREDITS RESTORED");
+    toast("1,000 DEMO CREDITS ADDED");
+  });
   document.querySelectorAll(".quick-bets button").forEach(button => button.addEventListener("click", () => setBet(button.dataset.bet)));
   $("soundToggle").addEventListener("click", () => {
     soundOn = !soundOn; $("soundToggle").textContent = soundOn ? "SOUND ON" : "SOUND OFF";
