@@ -202,3 +202,26 @@ body.blackjack-app{
   .blackjack-app .profile-image-wrap{width:56px;height:56px}
   .blackjack-app .lobby-note{display:none}
 }
+
+
+/* SIMULATED AI SEATS — CLEARLY MARKED DEMO CHARACTERS */
+.bot-avatar{
+  width:27px;height:27px;flex:0 0 27px;border-radius:50%;
+  display:grid;place-items:center;font-family:Cinzel,serif;font-weight:800;
+  font-size:8px;letter-spacing:-.3px;color:#171108;
+  border:1px solid #f0d18a;box-shadow:0 0 10px #d8b66d20;
+}
+.bot-gold{background:linear-gradient(145deg,#fff0b6,#b88735)}
+.bot-green{background:linear-gradient(145deg,#b7d5a5,#315b3d);color:#07170f;border-color:#8ab78a}
+.bot-red{background:linear-gradient(145deg,#f1c0a0,#8c302b);color:#210b09;border-color:#d58b66}
+.bot-silver{background:linear-gradient(145deg,#f0e9d8,#827b70);color:#15130f;border-color:#d4c8ae}
+.bot-seat{border-color:#b8944b40}
+.bot-seat .seat-copy small{color:#c4a96d}
+.bot-state{min-width:40px;text-align:right;color:#a7d6a4;font-size:5px;letter-spacing:.45px}
+.bot-state.is-waiting{color:#b9a77e}
+.bot-state.is-betting{color:#f0cf7c}
+.bot-state.is-playing{color:#9ed5a8}
+.lobby-count{white-space:nowrap}
+@media(max-width:760px){
+ .bot-avatar{width:23px;height:23px;flex-basis:23px;font-size:7px}
+}
