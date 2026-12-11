@@ -51,9 +51,23 @@
     return total;
   }
   function isBlackjack(hand) { return hand.length === 2 && score(hand) === 21; }
+  function cardAssetName(card) {
+    const suitNames = {"♠":"SPADE","♥":"HEART","♦":"DIAMOND","♣":"CLUB"};
+    const suit = suitNames[card.suit];
+    if (!suit) return null;
+    if (card.rank === "A" && suit === "CLUB") return "A-CLUBS.png";
+    if (card.rank === "7" && suit === "HEART") return "7-HEAERT.png";
+    return card.rank + "-" + suit + ".png";
+  }
   function renderCard(card, hidden = false) {
-    if (hidden) return '<div class="card back" aria-label="Hidden card">B</div>';
+    const base = "assets/images/cards/faces/";
+    if (hidden) return '<div class="card back card-image-wrap" aria-label="Hidden card"><img class="card-art card-back-art" src="' + base + 'Playing-card-back.png" alt=""></div>';
     const red = card.suit === "♥" || card.suit === "♦" ? " red" : "";
+    const filename = cardAssetName(card);
+    const missing = ["10-CLUB.png","10-DIAMOND.png","9-HEART.png","K-DIAMOND.png"];
+    if (filename && !missing.includes(filename)) {
+      return '<div class="card card-image-wrap' + red + '"><img class="card-art" src="' + base + filename + '" alt="' + card.rank + ' of ' + card.suit + '"></div>';
+    }
     return '<div class="card' + red + '"><span class="rank">' + card.rank + '</span><span class="suit">' + card.suit + '</span><span class="corner-bottom">' + card.rank + card.suit + '</span></div>';
   }
   function render() {
