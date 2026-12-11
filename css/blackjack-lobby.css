@@ -962,3 +962,72 @@ body.blackjack-app{
 @media(prefers-reduced-motion:reduce){
   .blackjack-app .hand .card{animation:none!important;transform:none!important;filter:none!important}
 }
+
+
+/* HANDS FAN OUT LIKE A DEALER'S CARD BOUQUET */
+.blackjack-app .hand{
+  perspective:900px!important;
+  min-height:clamp(100px,15vh,132px)!important;
+  align-items:flex-end!important;
+  gap:0!important;
+  padding:15px 0 5px!important;
+}
+.blackjack-app .hand .card{
+  position:relative!important;
+  margin-left:clamp(-13px,-1.1vw,-7px)!important;
+  transform-origin:50% 112%!important;
+  box-shadow:0 9px 18px #00100899,0 1px 3px #fff4 inset!important;
+}
+.blackjack-app .hand .card:first-child{margin-left:0!important}
+.blackjack-app .hand .card:nth-child(1){--fan-angle:-10deg;z-index:1}
+.blackjack-app .hand .card:nth-child(2){--fan-angle:-4deg;z-index:2}
+.blackjack-app .hand .card:nth-child(3){--fan-angle:4deg;z-index:3}
+.blackjack-app .hand .card:nth-child(4){--fan-angle:10deg;z-index:4}
+.blackjack-app .hand .card:nth-child(5){--fan-angle:15deg;z-index:5}
+.blackjack-app .hand .card{
+  animation:bos-card-bouquet .82s cubic-bezier(.18,.78,.24,1) both!important;
+}
+@keyframes bos-card-bouquet{
+  0%{opacity:0;transform:translateY(70px) rotate(var(--fan-angle,0deg)) scale(.82);filter:blur(5px)}
+  68%{opacity:.9;filter:blur(0)}
+  100%{opacity:1;transform:translateY(0) rotate(var(--fan-angle,0deg)) scale(1);filter:blur(0)}
+}
+/* One oversized sweep carries the table's live information, then clears away. */
+.blackjack-app .table-sweep-line{
+  position:absolute!important;z-index:24!important;left:-120%!important;top:48%!important;
+  width:max-content!important;max-width:none!important;white-space:nowrap!important;
+  padding:13px 26px!important;border-top:1px solid #f6d77b!important;border-bottom:1px solid #f6d77b!important;
+  background:linear-gradient(90deg,transparent,rgba(3,20,13,.96) 12%,rgba(10,44,28,.98) 88%,transparent)!important;
+  color:#ffe7a0!important;font:800 clamp(12px,1.45vw,19px)/1.2 'Cinzel',serif!important;
+  letter-spacing:clamp(1px,.22vw,3px)!important;text-shadow:0 2px 8px #000!important;
+  opacity:0;pointer-events:none!important;transform:translateY(-50%) skewX(-9deg);
+  box-shadow:0 8px 28px #0008!important;
+}
+.blackjack-app .table-sweep-line.is-sweeping{
+  animation:bos-table-sweep 4.8s cubic-bezier(.2,.7,.2,1) both!important;
+}
+@keyframes bos-table-sweep{
+  0%{left:-120%;opacity:0;filter:blur(4px)}
+  12%{opacity:1;filter:blur(0)}
+  72%{left:115%;opacity:1}
+  100%{left:125%;opacity:0;filter:blur(3px)}
+}
+/* Dealer avatar and speech bubble stay anchored at the lower-right felt corner. */
+.blackjack-app .dealer-commentary{
+  top:auto!important;bottom:10px!important;right:10px!important;left:auto!important;
+  align-items:flex-end!important;justify-content:flex-end!important;
+}
+.blackjack-app .dealer-commentary-avatar{
+  align-items:flex-end!important;justify-content:flex-end!important;
+}
+.blackjack-app .dealer-commentary-avatar img{object-position:right bottom!important}
+.blackjack-app .dealer-commentary-copy{align-self:flex-end!important;margin:0 0 12px!important}
+@media(max-width:760px){
+  .blackjack-app .dealer-commentary{top:auto!important;bottom:7px!important;right:6px!important;left:auto!important}
+  .blackjack-app .dealer-commentary-avatar{flex-basis:112px!important;width:112px!important;height:138px!important}
+  .blackjack-app .table-sweep-line{top:49%!important;font-size:9px!important;padding:9px 18px!important}
+  .blackjack-app .hand{min-height:92px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .blackjack-app .hand .card,.blackjack-app .table-sweep-line{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}
