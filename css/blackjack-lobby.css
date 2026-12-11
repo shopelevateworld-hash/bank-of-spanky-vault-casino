@@ -1102,3 +1102,43 @@ body.blackjack-app{
 @media(prefers-reduced-motion:reduce){
  .blackjack-app .table-sweep-line.is-sweeping{animation:none!important;opacity:1!important;visibility:visible!important;transform:translate(-50%,-50%)!important;filter:none!important}
 }
+
+
+/* CARD ROWS TOUCH AND OVERLAP — NO EMPTY GAP BETWEEN HOUSE AND PLAYER */
+.blackjack-app .dealer-zone{
+  top:29%!important;
+  z-index:5!important;
+}
+.blackjack-app .player-zone{
+  bottom:29%!important;
+  z-index:6!important;
+}
+.blackjack-app .dealer-zone .hand,
+.blackjack-app .player-zone .hand{
+  min-height:clamp(92px,13vh,116px)!important;
+  height:clamp(92px,13vh,116px)!important;
+  padding:5px 0 0!important;
+  margin:0 auto!important;
+}
+.blackjack-app .player-zone .hand{
+  margin-top:-20px!important;
+}
+.blackjack-app .dealer-zone .hand{
+  margin-bottom:-20px!important;
+}
+.blackjack-app .hand .card{
+  margin-left:clamp(-19px,-1.6vw,-11px)!important;
+}
+.blackjack-app .hand .card:first-child{margin-left:0!important}
+@media(max-width:760px){
+  .blackjack-app .dealer-zone{top:27%!important}
+  .blackjack-app .player-zone{bottom:27%!important}
+  .blackjack-app .dealer-zone .hand,
+  .blackjack-app .player-zone .hand{
+    min-height:82px!important;height:82px!important;padding-top:3px!important;
+  }
+  .blackjack-app .dealer-zone .hand{margin-bottom:-24px!important}
+  .blackjack-app .player-zone .hand{margin-top:-24px!important}
+  .blackjack-app .hand .card{margin-left:-12px!important}
+  .blackjack-app .hand .card:first-child{margin-left:0!important}
+}
