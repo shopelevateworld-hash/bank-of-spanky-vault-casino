@@ -1180,3 +1180,44 @@ body.blackjack-app{
 @media(prefers-reduced-motion:reduce){
   .blackjack-app .hand .card{animation:none!important;transform:translateY(var(--held-drop,0px)) rotate(var(--held-angle,0deg))!important}
 }
+
+
+/* FINAL HAND LAYOUT: distinct card rows, 12% horizontal overlap, anchored low on felt */
+.blackjack-app .dealer-zone{
+  top:17%!important;
+  bottom:auto!important;
+  z-index:5!important;
+}
+.blackjack-app .player-zone{
+  top:auto!important;
+  bottom:12%!important;
+  z-index:7!important;
+}
+.blackjack-app .dealer-zone .hand,
+.blackjack-app .player-zone .hand{
+  height:clamp(88px,12vh,112px)!important;
+  min-height:clamp(88px,12vh,112px)!important;
+  margin:0 auto!important;
+  padding:0 0 4px!important;
+  gap:0!important;
+  align-items:flex-end!important;
+  overflow:visible!important;
+}
+.blackjack-app .dealer-zone .hand{margin-bottom:0!important}
+.blackjack-app .player-zone .hand{margin-top:0!important}
+.blackjack-app .hand .card{
+  margin-left:clamp(-9px,-.75vw,-6px)!important;
+  flex:0 0 auto!important;
+}
+.blackjack-app .hand .card:first-child{margin-left:0!important}
+@media(max-width:760px){
+  .blackjack-app .dealer-zone{top:15%!important}
+  .blackjack-app .player-zone{bottom:10%!important}
+  .blackjack-app .dealer-zone .hand,
+  .blackjack-app .player-zone .hand{
+    height:78px!important;min-height:78px!important;
+    margin:0!important;padding:0 0 3px!important;
+  }
+  .blackjack-app .hand .card{margin-left:-6px!important}
+  .blackjack-app .hand .card:first-child{margin-left:0!important}
+}
