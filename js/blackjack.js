@@ -221,6 +221,7 @@
     const amount = Math.max(10, Math.min(max, Math.round(Number(value) / 10) * 10 || 10));
     betInput.value = amount;
     document.querySelectorAll(".quick-bets button").forEach(b => b.classList.toggle("selected", Number(b.dataset.bet) === amount));
+    render();
   }
   function startRound() {
     const amount = Math.floor(Number(betInput.value));
