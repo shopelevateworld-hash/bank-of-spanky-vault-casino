@@ -34,17 +34,37 @@
     voiceQueue.push("assets/AUDIO/" + encodeURIComponent(dealerVoiceFiles[key]).replace(/'/g, "%27"));
     playNextDealerVoice();
   }
+  let currentDealerAudio = null;
   function playNextDealerVoice() {
     if (!voiceEnabled || voicePlaying || !voiceQueue.length) return;
     const src = voiceQueue.shift();
     const audio = new Audio(src);
+    currentDealerAudio = audio;
+    audio.preload = "auto";
+    audio.volume = 1;
     voicePlaying = true;
-    audio.addEventListener("ended", () => { voicePlaying = false; playNextDealerVoice(); }, {once:true});
-    audio.addEventListener("error", () => { voicePlaying = false; playNextDealerVoice(); }, {once:true});
-    audio.play().catch(() => { voicePlaying = false; });
+    const finishClip = () => {
+      if (currentDealerAudio === audio) currentDealerAudio = null;
+      voicePlaying = false;
+      playNextDealerVoice();
+    };
+    audio.addEventListener("ended", finishClip, {once:true});
+    audio.addEventListener("error", () => {
+      console.warn("Spanky dealer voice could not load:", src);
+      finishClip();
+    }, {once:true});
+    audio.play().catch(error => {
+      console.warn("Spanky dealer voice playback failed:", error);
+      finishClip();
+    });
   }
   function clearDealerVoiceQueue() {
     voiceQueue = [];
+    if (currentDealerAudio) {
+      currentDealerAudio.pause();
+      currentDealerAudio.currentTime = 0;
+      currentDealerAudio = null;
+    }
     voicePlaying = false;
   }
 
@@ -233,8 +253,18 @@
   });
   document.querySelectorAll(".quick-bets button").forEach(button => button.addEventListener("click", () => setBet(button.dataset.bet)));
   $("soundToggle").addEventListener("click", () => {
-    soundOn = !soundOn; $("soundToggle").textContent = soundOn ? "SOUND ON" : "SOUND OFF";
-    $("soundToggle").setAttribute("aria-pressed", String(soundOn)); playTone(600);
+    soundOn = !soundOn;
+    voiceEnabled = soundOn;
+    $("soundToggle").textContent = soundOn ? "SOUND ON" : "SOUND OFF";
+    $("soundToggle").setAttribute("aria-pressed", String(soundOn));
+    if (soundOn) {
+      // Start playback directly from the user's click to satisfy browser audio permissions.
+      playDealerVoice("welcome");
+      playDealerVoice("placeBets");
+    } else {
+      clearDealerVoiceQueue();
+    }
+    playTone(600);
   });
   updateBalance(); setBet(50); render();
   say("THE VAULT IS OPEN. PLACE YOUR BET.", "PLACE YOUR BET");
