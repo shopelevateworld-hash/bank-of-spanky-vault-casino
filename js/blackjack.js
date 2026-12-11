@@ -153,30 +153,9 @@
     betInput.disabled = active;
     document.querySelectorAll(".quick-bets button,.bet-adjust").forEach(el => el.disabled = active);
   }
-  let dealerCommentaryTimer = null;
   function say(text, status) {
     messageEl.textContent = text;
     statusEl.textContent = status || (active ? "HAND IN PLAY" : "PLACE YOUR BET");
-    const commentary = $("dealerCommentary");
-    const commentaryText = $("dealerCommentaryText");
-    if (commentary && commentaryText) {
-      commentaryText.textContent = text;
-      commentary.classList.remove("is-visible", "is-hiding");
-      commentary.setAttribute("aria-hidden", "false");
-      void commentary.offsetWidth;
-      commentary.classList.add("is-visible");
-      clearTimeout(dealerCommentaryTimer);
-      dealerCommentaryTimer = window.setTimeout(() => {
-        commentary.classList.add("is-hiding");
-        commentary.classList.remove("is-visible");
-        window.setTimeout(() => {
-          if (!commentary.classList.contains("is-visible")) {
-            commentary.setAttribute("aria-hidden", "true");
-            commentary.classList.remove("is-hiding");
-          }
-        }, 420);
-      }, 4800);
-    }
   }
   function toast(text) {
     const el = $("toast"); el.textContent = text; el.classList.add("show");
