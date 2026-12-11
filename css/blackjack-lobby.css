@@ -1031,3 +1031,74 @@ body.blackjack-app{
 @media(prefers-reduced-motion:reduce){
   .blackjack-app .hand .card,.blackjack-app .table-sweep-line{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
 }
+
+
+/* FINAL TABLE PRESENTATION FIX: remove scattered score captions. */
+.blackjack-app .dealer-zone .hand-score,
+.blackjack-app .player-zone .hand-score{display:none!important}
+.blackjack-app .table-message{display:none!important}
+/* Keep the combined information centred in one stable position: fade/scale, never slide sideways. */
+.blackjack-app .table-sweep-line{
+  left:50%!important;right:auto!important;top:50%!important;
+  width:max-content!important;max-width:92%!important;
+  white-space:normal!important;text-align:center!important;
+  transform:translate(-50%,-50%) scale(.94)!important;
+  padding:15px 22px!important;border:1px solid #f4d47c!important;border-radius:10px!important;
+  background:linear-gradient(90deg,rgba(3,18,12,.94),rgba(9,43,27,.98),rgba(3,18,12,.94))!important;
+  box-shadow:0 12px 38px #000b,0 0 22px #d9ad4c33!important;
+  font-size:clamp(10px,1.25vw,16px)!important;line-height:1.7!important;
+  opacity:0!important;visibility:hidden!important;
+}
+.blackjack-app .table-sweep-line.is-sweeping{
+  animation:bos-table-centre-pulse 4.2s ease-in-out both!important;
+}
+@keyframes bos-table-centre-pulse{
+  0%{opacity:0;visibility:visible;transform:translate(-50%,-50%) scale(.88);filter:blur(5px)}
+  16%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}
+  76%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}
+  100%{opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(1.04);filter:blur(4px)}
+}
+/* Spanky's portrait is full-size, in front of the felt UI, with his speech above his head. */
+.blackjack-app .dealer-commentary{
+  position:absolute!important;z-index:80!important;
+  top:auto!important;bottom:8px!important;right:8px!important;left:auto!important;
+  width:clamp(220px,25vw,330px)!important;max-width:48%!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-end!important;justify-content:flex-end!important;gap:0!important;
+  opacity:0;visibility:hidden;pointer-events:none!important;
+}
+.blackjack-app .dealer-commentary.is-visible{opacity:1!important;visibility:visible!important}
+.blackjack-app .dealer-commentary-copy{
+  order:0!important;align-self:stretch!important;width:100%!important;
+  margin:0 0 5px!important;padding:10px 13px!important;
+  border-radius:12px 12px 3px 12px!important;
+  position:relative!important;z-index:2!important;
+}
+.blackjack-app .dealer-commentary-copy:after{
+  content:"";position:absolute;right:28px;bottom:-8px;width:14px;height:14px;
+  background:#092719;border-right:1px solid #e8c979;border-bottom:1px solid #e8c979;
+  transform:rotate(45deg);z-index:-1;
+}
+.blackjack-app .dealer-commentary-avatar{
+  order:1!important;align-self:flex-end!important;
+  flex:0 0 clamp(190px,19vw,250px)!important;
+  width:clamp(190px,19vw,250px)!important;
+  height:clamp(230px,31vh,310px)!important;
+  display:flex!important;align-items:flex-end!important;justify-content:flex-end!important;
+  position:relative!important;z-index:1!important;
+  filter:drop-shadow(0 8px 18px #000e)!important;
+}
+.blackjack-app .dealer-commentary-avatar img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:right bottom!important;
+}
+@media(max-width:760px){
+ .blackjack-app .table-sweep-line{max-width:94%!important;padding:9px 11px!important;font-size:9px!important;line-height:1.55!important}
+ .blackjack-app .dealer-commentary{width:clamp(155px,48vw,220px)!important;max-width:56%!important;bottom:5px!important;right:5px!important}
+ .blackjack-app .dealer-commentary-avatar{flex-basis:clamp(135px,39vw,175px)!important;width:clamp(135px,39vw,175px)!important;height:clamp(165px,42vh,215px)!important}
+ .blackjack-app .dealer-commentary-copy{padding:7px 8px!important}
+ .blackjack-app .dealer-commentary-copy p{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .blackjack-app .table-sweep-line.is-sweeping{animation:none!important;opacity:1!important;visibility:visible!important;transform:translate(-50%,-50%)!important;filter:none!important}
+}
