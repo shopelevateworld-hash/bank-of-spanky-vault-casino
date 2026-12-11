@@ -35,6 +35,16 @@
     playNextDealerVoice();
   }
   let currentDealerAudio = null;
+  const dealerFigure = $("spankyDealer");
+  function setDealerSpeaking(on) { if (dealerFigure) dealerFigure.classList.toggle("is-speaking", !!on); }
+  function updateDealerVoiceButton() {
+    const button = $("dealerVoiceToggle");
+    if (!button) return;
+    button.textContent = voiceEnabled ? "🔊" : "🔇";
+    button.setAttribute("aria-pressed", String(voiceEnabled));
+    button.setAttribute("aria-label", voiceEnabled ? "Mute Spanky dealer voice" : "Play Spanky dealer voice");
+    button.title = voiceEnabled ? "Mute Spanky's dealer voice" : "Play Spanky's dealer voice";
+  }
   function playNextDealerVoice() {
     if (!voiceEnabled || voicePlaying || !voiceQueue.length) return;
     const src = voiceQueue.shift();
@@ -43,9 +53,11 @@
     audio.preload = "auto";
     audio.volume = 1;
     voicePlaying = true;
+    setDealerSpeaking(true);
     const finishClip = () => {
       if (currentDealerAudio === audio) currentDealerAudio = null;
       voicePlaying = false;
+      setDealerSpeaking(false);
       playNextDealerVoice();
     };
     audio.addEventListener("ended", finishClip, {once:true});
@@ -66,6 +78,7 @@
       currentDealerAudio = null;
     }
     voicePlaying = false;
+    setDealerSpeaking(false);
   }
 
   const balanceEl = $("balance");
@@ -247,16 +260,29 @@
   $("refillCredits").addEventListener("click", () => {
     if (active) return;
     balance = STARTING_CREDITS;
-    updateBalance(); setBet(50); render();
+    updateDealerVoiceButton();
+  updateBalance(); setBet(50); render();
     say("YOUR DEMO VAULT HAS BEEN REFILLED.", "CREDITS RESTORED");
     toast("1,000 DEMO CREDITS ADDED");
   });
   document.querySelectorAll(".quick-bets button").forEach(button => button.addEventListener("click", () => setBet(button.dataset.bet)));
+  $("dealerVoiceToggle").addEventListener("click", () => {
+    voiceEnabled = !voiceEnabled;
+    updateDealerVoiceButton();
+    if (voiceEnabled) {
+      clearDealerVoiceQueue();
+      playDealerVoice("welcome");
+      playDealerVoice("placeBets");
+    } else {
+      clearDealerVoiceQueue();
+    }
+  });
   $("soundToggle").addEventListener("click", () => {
     soundOn = !soundOn;
     voiceEnabled = soundOn;
     $("soundToggle").textContent = soundOn ? "SOUND ON" : "SOUND OFF";
     $("soundToggle").setAttribute("aria-pressed", String(soundOn));
+    updateDealerVoiceButton();
     if (soundOn) {
       // Start playback directly from the user's click to satisfy browser audio permissions.
       playDealerVoice("welcome");
