@@ -1250,3 +1250,19 @@ body.blackjack-app{
 .blackjack-app .controls button:disabled{
   cursor:not-allowed!important;
 }
+
+
+/* MISS FORTUNE SEAT: move the upper AI badge to the top edge, clear of the dealer cards */
+.blackjack-app .table-opponent.opponent-upper{
+  left:50%!important;
+  top:4%!important;
+  transform:translateX(-50%)!important;
+  z-index:8!important;
+}
+@media(max-width:760px){
+  .blackjack-app .table-opponent.opponent-upper{
+    left:50%!important;
+    top:4%!important;
+    transform:translateX(-50%)!important;
+  }
+}
