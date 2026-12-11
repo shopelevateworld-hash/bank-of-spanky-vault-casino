@@ -163,6 +163,21 @@
     }
     return '<div class="card' + red + '"><span class="rank">' + card.rank + '</span><span class="suit">' + card.suit + '</span><span class="corner-bottom">' + card.rank + card.suit + '</span></div>';
   }
+  function updateTableSweep() {
+    const sweep = $("tableSweepLine");
+    if (!sweep) return;
+    const parts = [];
+    if (dealer.length) parts.push("HOUSE SHOWING · " + (active ? score([dealer[0]]) : score(dealer)));
+    document.querySelectorAll(".table-opponent").forEach(el => {
+      const name = el.querySelector(".opponent-name")?.textContent?.trim();
+      if (name) parts.push(name + " · AI PLAYER");
+    });
+    if (player.length) parts.push("YOUR TOTAL · " + score(player));
+    sweep.textContent = parts.join("     ◆     ");
+    sweep.classList.remove("is-sweeping");
+    void sweep.offsetWidth;
+    sweep.classList.add("is-sweeping");
+  }
   function render() {
     const currentBet = Number(betInput.value);
     const validBet = Number.isFinite(currentBet) && currentBet >= 10 && currentBet % 10 === 0 && currentBet <= balance;
@@ -177,6 +192,7 @@
     $("dealBtn").disabled = active || balance < 10 || !validBet;
     betInput.disabled = active;
     document.querySelectorAll(".quick-bets button,.bet-adjust").forEach(el => el.disabled = active);
+    updateTableSweep();
   }
   function say(text, status) {
     lastDealerLine = text;
