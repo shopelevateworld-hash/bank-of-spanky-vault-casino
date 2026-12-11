@@ -1142,3 +1142,41 @@ body.blackjack-app{
   .blackjack-app .hand .card{margin-left:-12px!important}
   .blackjack-app .hand .card:first-child{margin-left:0!important}
 }
+
+
+/* NATURAL HELD-CARD FAN: 10–15% overlap, every card face stays readable */
+.blackjack-app .hand{
+  justify-content:center!important;
+  align-items:flex-end!important;
+  gap:0!important;
+  overflow:visible!important;
+}
+.blackjack-app .hand .card{
+  flex:0 0 auto!important;
+  margin-left:clamp(-9px,-.75vw,-6px)!important;
+  transform-origin:50% 100%!important;
+  animation:bos-held-card-fan .65s cubic-bezier(.2,.78,.25,1) both!important;
+}
+.blackjack-app .hand .card:first-child{margin-left:0!important}
+.blackjack-app .hand .card:nth-child(1){--held-angle:-5deg;--held-drop:4px;z-index:1}
+.blackjack-app .hand .card:nth-child(2){--held-angle:-2.5deg;--held-drop:2px;z-index:2}
+.blackjack-app .hand .card:nth-child(3){--held-angle:0deg;--held-drop:0px;z-index:3}
+.blackjack-app .hand .card:nth-child(4){--held-angle:2.5deg;--held-drop:2px;z-index:4}
+.blackjack-app .hand .card:nth-child(5){--held-angle:5deg;--held-drop:4px;z-index:5}
+.blackjack-app .hand .card:nth-child(n+6){--held-angle:6deg;--held-drop:6px;z-index:6}
+@keyframes bos-held-card-fan{
+  from{opacity:0;transform:translateY(18px) rotate(var(--held-angle,0deg)) scale(.96)}
+  to{opacity:1;transform:translateY(var(--held-drop,0px)) rotate(var(--held-angle,0deg)) scale(1)}
+}
+/* Keep the two hands close enough to read as one active table, without burying either row. */
+.blackjack-app .dealer-zone .hand{margin-bottom:-9px!important}
+.blackjack-app .player-zone .hand{margin-top:-9px!important}
+@media(max-width:760px){
+  .blackjack-app .hand .card{margin-left:-6px!important}
+  .blackjack-app .hand .card:first-child{margin-left:0!important}
+  .blackjack-app .dealer-zone .hand{margin-bottom:-8px!important}
+  .blackjack-app .player-zone .hand{margin-top:-8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .blackjack-app .hand .card{animation:none!important;transform:translateY(var(--held-drop,0px)) rotate(var(--held-angle,0deg))!important}
+}
