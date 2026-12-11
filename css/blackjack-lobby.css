@@ -456,3 +456,113 @@ body.blackjack-app{
  .blackjack-app .dealer-voice-toggle{width:23px;height:23px;font-size:11px;right:-7px}
 }
 @media(max-height:650px) and (min-width:701px){.blackjack-app .spanky-dealer{width:58px;height:60px}}
+
+
+/* FINAL PRIVATE TABLE CANOPY — FULL-FELT TABLE WITH FLOATING GLASS CONTROLS */
+.blackjack-app .game-panel{
+  position:relative!important;
+  display:grid!important;
+  grid-template-rows:34px minmax(540px,1fr) 29px!important;
+  min-height:650px!important;
+  height:clamp(650px,78vh,900px)!important;
+  overflow:hidden;
+}
+.blackjack-app .felt{
+  grid-row:2!important;
+  position:relative!important;
+  width:calc(100% - 12px)!important;
+  height:calc(100% - 12px)!important;
+  min-height:0!important;
+  margin:6px!important;
+  border-radius:24% / 16%!important;
+  overflow:hidden!important;
+  background-size:100% 100%!important;
+  background-position:center!important;
+}
+.blackjack-app .controls{
+  position:absolute!important;
+  z-index:8!important;
+  top:34px!important;
+  right:0!important;
+  bottom:29px!important;
+  left:0!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:space-between!important;
+  gap:clamp(10px,2vw,26px)!important;
+  margin:0!important;
+  padding:0 clamp(18px,3vw,42px) clamp(18px,2.6vh,28px)!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  pointer-events:none!important;
+}
+.blackjack-app .bet-area,
+.blackjack-app .action-area{
+  pointer-events:auto!important;
+  padding:12px!important;
+  border:1px solid rgba(237,211,151,.55)!important;
+  border-radius:15px!important;
+  background:linear-gradient(135deg,rgba(5,23,16,.72),rgba(12,34,25,.48))!important;
+  box-shadow:0 12px 35px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(226,192,119,.14)!important;
+  backdrop-filter:blur(16px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(145%)!important;
+}
+.blackjack-app .bet-area{width:min(300px,30%);min-width:210px}
+.blackjack-app .action-area{flex:1;max-width:660px;align-self:flex-end}
+.blackjack-app .bet-area label{color:#fff0ce;text-shadow:0 2px 8px #000}
+.blackjack-app .bet-input-wrap,
+.blackjack-app .quick-bets button,
+.blackjack-app .bet-adjust,
+.blackjack-app .action-btn{
+  border:1px solid rgba(241,218,170,.55)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.055))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 5px 15px rgba(0,0,0,.28)!important;
+  backdrop-filter:blur(9px)!important;
+  -webkit-backdrop-filter:blur(9px)!important;
+  color:#fff0ce!important;
+}
+.blackjack-app .bet-input-wrap{border-radius:9px!important;overflow:hidden}
+.blackjack-app .bet-input-wrap input{color:#fff7e6!important}
+.blackjack-app .quick-bets button{border-radius:8px!important}
+.blackjack-app .quick-bets button.selected,
+.blackjack-app .quick-bets button.selected:hover{
+  background:linear-gradient(135deg,rgba(246,222,163,.96),rgba(177,130,55,.92))!important;
+  color:#211707!important;border-color:#fff0bd!important;
+}
+.blackjack-app .action-btn{min-height:58px!important;border-radius:10px!important}
+.blackjack-app .action-btn.primary,
+.blackjack-app .action-btn.primary:disabled{
+  background:linear-gradient(135deg,rgba(237,207,139,.5),rgba(145,103,42,.34))!important;
+  border-color:rgba(255,229,169,.82)!important;
+}
+.blackjack-app .action-btn span,.blackjack-app .action-btn small{color:#fff0ce!important}
+.blackjack-app .action-btn:disabled{opacity:.5!important}
+.blackjack-app .table-message{z-index:7!important;bottom:calc(2.6% + 102px)!important;max-width:68%!important}
+.blackjack-app .player-zone{bottom:clamp(125px,19%,180px)!important}
+.blackjack-app .table-opponents{z-index:3!important}
+.blackjack-app .dealer-zone{z-index:4!important}
+.blackjack-app .table-emblem{z-index:1!important}
+@media(max-width:760px){
+ .blackjack-app .game-panel{height:auto!important;min-height:760px!important;grid-template-rows:30px minmax(730px,1fr) 25px!important}
+ .blackjack-app .felt{width:calc(100% - 8px)!important;height:calc(100% - 8px)!important;margin:4px!important;border-radius:20px!important}
+ .blackjack-app .controls{
+   top:30px!important;bottom:25px!important;left:0!important;right:0!important;
+   display:flex!important;flex-direction:column!important;align-items:stretch!important;
+   justify-content:flex-end!important;gap:8px!important;padding:0 10px 12px!important;
+ }
+ .blackjack-app .bet-area{width:100%!important;min-width:0!important;padding:8px!important}
+ .blackjack-app .bet-area label{font-size:7px!important}
+ .blackjack-app .action-area{width:100%!important;max-width:none!important;gap:5px!important;padding:7px!important}
+ .blackjack-app .action-btn{min-height:43px!important;padding:4px 2px!important}
+ .blackjack-app .action-btn span{font-size:8px!important}
+ .blackjack-app .action-btn small{font-size:5px!important}
+ .blackjack-app .table-message{bottom:calc(2% + 180px)!important;font-size:7px!important}
+ .blackjack-app .player-zone{bottom:calc(2% + 215px)!important}
+ .blackjack-app .dealer-zone{top:2%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .blackjack-app .controls *{transition:none!important}
+}
