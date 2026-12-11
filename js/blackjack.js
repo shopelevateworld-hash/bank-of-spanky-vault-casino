@@ -35,8 +35,33 @@
     playNextDealerVoice();
   }
   let currentDealerAudio = null;
-  const dealerFigure = $("spankyDealer");
-  function setDealerSpeaking(on) { if (dealerFigure) dealerFigure.classList.toggle("is-speaking", !!on); }
+  let lastDealerLine = "THE HOUSE IS WATCHING. PLACE YOUR BET.";
+  let commentaryTimer = null;
+  const commentary = $("dealerCommentary");
+  const commentaryText = $("dealerCommentaryText");
+  function showDealerCommentary() {
+    if (!commentary || !commentaryText) return;
+    commentaryText.textContent = lastDealerLine;
+    commentary.classList.remove("is-hiding", "is-visible");
+    commentary.setAttribute("aria-hidden", "false");
+    void commentary.offsetWidth;
+    commentary.classList.add("is-visible");
+    clearTimeout(commentaryTimer);
+  }
+  function hideDealerCommentary() {
+    if (!commentary) return;
+    commentary.classList.add("is-hiding");
+    commentary.classList.remove("is-visible");
+    clearTimeout(commentaryTimer);
+    commentaryTimer = window.setTimeout(() => {
+      commentary.setAttribute("aria-hidden", "true");
+      commentary.classList.remove("is-hiding");
+    }, 380);
+  }
+  function setDealerSpeaking(on) {
+    if (on) showDealerCommentary();
+    else hideDealerCommentary();
+  }
   function updateDealerVoiceButton() {
     const button = $("dealerVoiceToggle");
     if (!button) return;
@@ -154,6 +179,7 @@
     document.querySelectorAll(".quick-bets button,.bet-adjust").forEach(el => el.disabled = active);
   }
   function say(text, status) {
+    lastDealerLine = text;
     messageEl.textContent = text;
     statusEl.textContent = status || (active ? "HAND IN PLAY" : "PLACE YOUR BET");
   }
@@ -269,16 +295,12 @@
     toast("1,000 DEMO CREDITS ADDED");
   });
   document.querySelectorAll(".quick-bets button").forEach(button => button.addEventListener("click", () => setBet(button.dataset.bet)));
-  $("dealerVoiceToggle").addEventListener("click", () => {
+  const dealerVoiceButton = $("dealerVoiceToggle");
+  if (dealerVoiceButton) dealerVoiceButton.addEventListener("click", () => {
     voiceEnabled = !voiceEnabled;
     updateDealerVoiceButton();
-    if (voiceEnabled) {
-      clearDealerVoiceQueue();
-      playDealerVoice("welcome");
-      playDealerVoice("placeBets");
-    } else {
-      clearDealerVoiceQueue();
-    }
+    if (voiceEnabled) { clearDealerVoiceQueue(); playDealerVoice("welcome"); playDealerVoice("placeBets"); }
+    else clearDealerVoiceQueue();
   });
   $("soundToggle").addEventListener("click", () => {
     soundOn = !soundOn;
