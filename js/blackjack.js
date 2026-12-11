@@ -181,6 +181,9 @@
   function say(text, status) {
     lastDealerLine = text;
     messageEl.textContent = text;
+    messageEl.classList.remove("is-message-visible");
+    void messageEl.offsetWidth;
+    messageEl.classList.add("is-message-visible");
     statusEl.textContent = status || (active ? "HAND IN PLAY" : "PLACE YOUR BET");
   }
   function toast(text) {
